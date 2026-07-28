@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gaming Hub MA | Premium Gaming Store Morocco</title>
+  <meta name="description" content="Gaming Hub MA - Premium Gaming PCs, Laptops, Consoles and Gaming Accessories in Morocco.">
+  
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="Gaming Hub MA">
+  <meta property="og:description" content="Premium Gaming Store in Morocco">
+  <meta property="og:image" content="assets/logo.jpg">
+  <meta property="og:type" content="website">
+
+  <!-- Official Gaming Hub MA Favicons -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- Firebase SDKs (App, Auth, Firestore) -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar-highlights">
+        <div class="top-bar-item">
+          <i class="fa-solid fa-truck-fast"></i>
+          <span data-i18n="badge_delivery">24-48h Fast Shipping Across Morocco</span>
+        </div>
+        <div class="top-bar-item">
+          <i class="fa-solid fa-hand-holding-dollar"></i>
+          <span data-i18n="badge_cod">Cash on Delivery (Paiement à la Livraison)</span>
+        </div>
+        <div class="top-bar-item">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span data-i18n="badge_warranty">Official Local Warranty</span>
+        </div>
+      </div>
+      
+      <!-- Language Switcher & Push Notification Toggle -->
+      <div style="display: flex; align-items: center; gap: 0.6rem;">
+        <button class="lang-btn" onclick="requestWebNotificationPermission()" title="Enable Phone & PC Push Notifications (تفعيل تنبيهات الهاتف والكمبيوتر)" style="color: var(--neon-blue); border-color: rgba(0,240,255,0.4); background: rgba(0,240,255,0.08); font-weight: 700;">
+          <i class="fa-solid fa-bell"></i> <span>Enable Alerts 🔔</span>
+        </button>
+        <div class="lang-switcher">
+          <button class="lang-btn active" onclick="setLanguage('EN')">EN</button>
+          <button class="lang-btn" onclick="setLanguage('FR')">FR</button>
+          <button class="lang-btn" onclick="setLanguage('AR')">العربية</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="main-header">
+    <div class="container header-inner">
+      
+      <!-- Brand Logo -->
+      <a href="#" onclick="showView('home'); return false;" class="brand-logo">
+        <img src="assets/logo.jpg" alt="GAMING HUB MA Logo">
+        <div>GAMING <span class="accent">HUB MA</span></div>
+      </a>
+
+      <!-- Navigation Menu -->
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="#" onclick="showView('home'); return false;" class="nav-link active" data-i18n="nav_home">Home</a></li>
+          <li><a href="#" onclick="showView('shop'); return false;" class="nav-link" data-i18n="nav_shop">Shop</a></li>
+          <li><a href="#" onclick="showView('pcbuilder'); return false;" class="nav-link" style="color: var(--neon-blue); font-weight: 700;"><i class="fa-solid fa-desktop"></i> PC Builder</a></li>
+          <li><a href="#" onclick="openSwitchSoundModal(); return false;" class="nav-link" style="color: var(--neon-purple); font-weight: 700;"><i class="fa-solid fa-keyboard"></i> Switch Tester</a></li>
+          <li><a href="#" onclick="showView('shop'); filterByCategory('Mice'); return false;" class="nav-link" data-i18n="nav_categories">Categories</a></li>
+          <li><a href="#" onclick="showView('shop'); sortProducts('bestsellers'); return false;" class="nav-link" data-i18n="nav_bestsellers">Best Sellers</a></li>
+          <li><a href="#" onclick="showView('shop'); filterOffers(); return false;" class="nav-link" data-i18n="nav_offers">Offers</a></li>
+          <li><a href="#" onclick="showView('about'); return false;" class="nav-link" data-i18n="nav_about">About Us</a></li>
+          <li><a href="#" onclick="showView('contact'); return false;" class="nav-link" data-i18n="nav_contact">Contact</a></li>
+          <li><a href="#" onclick="showView('track'); return false;" class="nav-link" data-i18n="nav_track">Track Order</a></li>
+        </ul>
+      </nav>
+
+      <!-- Instant Search Bar -->
+      <div class="header-search">
+        <div class="search-input-wrap">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="global-search-input" class="search-input" placeholder="Search gaming gear..." oninput="handleSearchInput(this.value)">
+        </div>
+        <div id="search-autocomplete" class="search-autocomplete-dropdown"></div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="header-actions">
+        <button id="header-user-btn" onclick="showView('account'); switchAccountTab('profile');" class="icon-btn" title="My Account (حسابي)">
+          <i class="fa-solid fa-user"></i>
+        </button>
+        <button class="icon-btn" onclick="showView('account'); switchAccountTab('wishlist');" title="Wishlist">
+          <i class="fa-solid fa-heart"></i>
+          <span id="wishlist-badge" class="icon-badge">0</span>
+        </button>
+        <button class="icon-btn" onclick="toggleCartDrawer()" title="Shopping Cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span id="cart-badge" class="icon-badge">0</span>
+        </button>
+        <button id="admin-header-btn" class="icon-btn" onclick="showView('admin')" title="Admin Dashboard">
+          <i class="fa-solid fa-sliders"></i>
+        </button>
+        <button class="icon-btn mobile-toggle" onclick="toggleMobileMenu()" title="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN VIEWS CONTAINER -->
+  <main id="main-content">
+
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view-section active">
+      
+      <!-- Hero Section -->
+      <div class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container hero-grid">
+          <div class="hero-text-col">
+            <div class="hero-badge">
+              <i class="fa-solid fa-fire"></i> <span data-i18n="hero_tag">MOROCCO'S #1 GAMING STORE</span>
+            </div>
+            <h1 class="hero-title">
+              <span class="text-gradient-blue" data-i18n="hero_title">LEVEL UP YOUR GAME</span>
+            </h1>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">
+              Premium Gaming & PC Accessories. Authentic Products. Fast 24-48h Delivery Across All 12 Regions of Morocco.
+            </p>
+            <div class="hero-cta">
+              <button onclick="showView('shop')" class="btn-primary" data-i18n="hero_btn_shop">
+                SHOP NOW <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <button onclick="showView('shop')" class="btn-secondary" data-i18n="hero_btn_explore">
+                EXPLORE PRODUCTS
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Featured Product Showcase -->
+          <div class="hero-showcase-box">
+            <div class="hero-card-featured">
+              <div class="badge-tag">NEW RELEASE</div>
+              <img src="PIC PRODUITS/pro-x-superlight-2-dex-mouse-profile-left-angle-black-gallery-4-2-award.png" alt="Logitech Superlight 2 DEX">
+              <h3>Logitech PRO X SUPERLIGHT 2 DEX</h3>
+              <div class="price">1,899 DH</div>
+              <button onclick="openProductModal('ghm-m01')" class="btn-primary" style="margin-top: 1rem; width: 100%;">
+                VIEW PRODUCT
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature Pillars -->
+      <div class="features-pillars">
+        <div class="container pillars-grid">
+          <div class="pillar-item">
+            <div class="pillar-icon"><i class="fa-solid fa-truck-ramp-box"></i></div>
+            <div class="pillar-text">
+              <h4>Express 24-48h Delivery</h4>
+              <p>Fast delivery to all cities in Morocco</p>
+            </div>
+          </div>
+          <div class="pillar-item">
+            <div class="pillar-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+            <div class="pillar-text">
+              <h4>Cash on Delivery</h4>
+              <p>Pay when you receive your package</p>
+            </div>
+          </div>
+          <div class="pillar-item">
+            <div class="pillar-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="pillar-text">
+              <h4>100% Genuine Gear</h4>
+              <p>Official warranty & local customer service</p>
+            </div>
+          </div>
+          <div class="pillar-item">
+            <div class="pillar-icon"><i class="fa-brands fa-whatsapp"></i></div>
+            <div class="pillar-text">
+              <h4>Instant WhatsApp Order</h4>
+              <p>Order directly via WhatsApp in 1-click</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Categories -->
+      <div class="categories-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tagline">EXPLORE OUR CATALOG</span>
+            <h2 class="section-title text-gradient-purple" data-i18n="sec_categories">SHOP BY CATEGORY</h2>
+          </div>
+          <div id="categories-grid" class="categories-grid"></div>
+        </div>
+      </div>
+
+      <!-- Best Sellers Section -->
+      <div class="products-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tagline">TOP RATED GAMER FAVOURITES</span>
+            <h2 class="section-title text-gradient-blue" data-i18n="sec_bestsellers">BEST SELLERS</h2>
+          </div>
+          <div id="bestsellers-grid" class="products-grid"></div>
+        </div>
+      </div>
+
+      <!-- Promotional Countdown Banner -->
+      <div class="promo-banner-section">
+        <div class="container promo-banner-box">
+          <div class="promo-content">
+            <div class="badge-discount" style="display: inline-block; margin-bottom: 1rem;">EXCLUSIVE OFFER</div>
+            <h2 data-i18n="offer_title">UP TO 30% OFF PREMIUM GAMING GEAR</h2>
+            <p data-i18n="offer_subtitle">Exclusive discounts on Logitech G, Razer, Blue Yeti & custom mechanical keyboards.</p>
+            <div class="countdown-box">
+              <div class="countdown-unit"><span id="timer-hours" class="num">12</span><span class="label">Hours</span></div>
+              <div class="countdown-unit"><span id="timer-mins" class="num">45</span><span class="label">Mins</span></div>
+              <div class="countdown-unit"><span id="timer-secs" class="num">30</span><span class="label">Secs</span></div>
+            </div>
+            <button onclick="showView('shop'); filterOffers();" class="btn-orange" data-i18n="btn_shop_offers">
+              SHOP OFFERS NOW <i class="fa-solid fa-bolt"></i>
+            </button>
+          </div>
+          <div>
+            <img src="PIC PRODUITS/wolverine-v3-pro-500x500.png" alt="Special Offer" style="max-height: 320px; margin: 0 auto; filter: drop-shadow(0 0 30px rgba(255, 85, 0, 0.4));">
+          </div>
+        </div>
+      </div>
+
+      <!-- New Arrivals Section -->
+      <div class="products-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tagline">FRESH IN STOCK</span>
+            <h2 class="section-title text-gradient-purple" data-i18n="sec_newarrivals">NEW ARRIVALS</h2>
+          </div>
+          <div id="newarrivals-grid" class="products-grid"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SHOP VIEW (Catalog with Filters) -->
+    <section id="view-shop" class="view-section" style="display: none;">
+      <div class="container shop-page-wrap">
+        <div class="shop-layout">
+          
+          <!-- Filters Sidebar -->
+          <aside class="shop-sidebar">
+            <div class="sidebar-title">
+              <span data-i18n="filter_title">Filters</span>
+              <button onclick="resetFilters()" style="color: var(--neon-blue); font-size: 0.8rem;" data-i18n="filter_reset">Reset</button>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="filter-group">
+              <div class="filter-group-title" data-i18n="filter_category">Category</div>
+              <div id="filter-categories-list" class="filter-checkbox-list"></div>
+            </div>
+
+            <!-- Price Slider -->
+            <div class="filter-group">
+              <div class="filter-group-title" data-i18n="filter_price">Max Price (DH)</div>
+              <div class="price-range-wrap">
+                <input type="range" id="price-range-slider" min="300" max="6000" step="100" value="6000" oninput="updatePriceFilter(this.value)">
+                <div class="price-range-val">
+                  <span>300 DH</span>
+                  <span id="price-slider-display">6,000 DH</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Brand Filter -->
+            <div class="filter-group">
+              <div class="filter-group-title" data-i18n="filter_brand">Brand</div>
+              <div id="filter-brands-list" class="filter-checkbox-list"></div>
+            </div>
+
+            <!-- Stock Availability -->
+            <div class="filter-group">
+              <label class="filter-checkbox">
+                <input type="checkbox" id="filter-stock-checkbox" onchange="applyFilters()">
+                <span data-i18n="filter_availability">In Stock Only</span>
+              </label>
+            </div>
+
+          </aside>
+
+          <!-- Main Shop Catalog Grid -->
+          <div>
+            <div class="shop-top-bar">
+              <div>
+                Showing <strong id="shop-items-count">0</strong> products
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.8rem;">
+                <span data-i18n="sort_by">Sort By:</span>
+                <select id="sort-select" class="sort-select" onchange="handleSortChange(this.value)">
+                  <option value="featured" data-i18n="sort_featured">Featured</option>
+                  <option value="low-high" data-i18n="sort_low_high">Price: Low to High</option>
+                  <option value="high-low" data-i18n="sort_high_low">Price: High to Low</option>
+                  <option value="rating" data-i18n="sort_rating">Highest Rated</option>
+                  <option value="newest" data-i18n="sort_newest">Newest</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="shop-catalog-grid" class="products-grid"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOPPING CART & CHECKOUT VIEW -->
+    <section id="view-cart-checkout" class="view-section" style="display: none;">
+      <div class="container" style="padding: 3rem 0;">
+        <h2 class="section-title text-gradient-blue" style="margin-bottom: 2rem;" data-i18n="cart_title">Your Shopping Cart</h2>
+        
+        <div id="checkout-container-grid" style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2.5rem;">
+          
+          <!-- Delivery Form Column -->
+          <div class="glass-card" style="padding: 2rem;">
+            <h3 style="color: var(--text-white); margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.8rem;" data-i18n="checkout_title">
+              <i class="fa-solid fa-truck"></i> Delivery Information
+            </h3>
+
+            <form id="checkout-form" onsubmit="handlePlaceOrder(event)">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                <div>
+                  <label style="display: block; font-size: 0.85rem; color: var(--text-silver); margin-bottom: 0.3rem;" data-i18n="checkout_fullname">Full Name *</label>
+                  <input type="text" id="cust-fullname" required style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.7rem; border-radius: var(--radius-sm);" placeholder="Youssef El Amrani">
+                </div>
+                <div>
+                  <label style="display: block; font-size: 0.85rem; color: var(--text-silver); margin-bottom: 0.3rem;" data-i18n="checkout_phone">Phone Number (Morocco) *</label>
+                  <input type="tel" id="cust-phone" required pattern="0[5-7][0-9]{8}" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.7rem; border-radius: var(--radius-sm);" placeholder="0661234567">
+                </div>
+              </div>
+
+              <div style="margin-bottom: 1rem;">
+                <label style="display: block; font-size: 0.85rem; color: var(--text-silver); margin-bottom: 0.3rem;" data-i18n="checkout_email">Email Address</label>
+                <input type="email" id="cust-email" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.7rem; border-radius: var(--radius-sm);" placeholder="youssef@gmail.com">
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                <div>
+                  <label style="display: block; font-size: 0.85rem; color: var(--text-silver); margin-bottom: 0.3rem;" data-i18n="checkout_city">City *</label>
+                  <select id="cust-city" required style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.7rem; border-radius: var(--radius-sm);"></select>
+                </div>
+                <div>
+                  <label style="display: block; font-size: 0.85rem; color: var(--text-silver); margin-bottom: 0.3rem;" data-i18n="checkout_address">Address *</label>
+                  <input type="text" id="cust-address" required style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.7rem; border-radius: var(--radius-sm);" placeholder="Maârif, Rue Aïn Harrouda">
+                </div>
+              </div>
+
+              <div style="margin-bottom: 1.8rem;">
+                <label style="display: block; font-size: 0.85rem; color: var(--text-silver); margin-bottom: 0.6rem;" data-i18n="checkout_payment">Payment Method</label>
+                <div class="glass-card" style="padding: 0.8rem 1rem; display: flex; align-items: center; gap: 0.8rem; border-color: var(--neon-blue);">
+                  <i class="fa-solid fa-money-bill-wave" style="color: var(--neon-blue); font-size: 1.2rem;"></i>
+                  <span data-i18n="checkout_cod" style="color: var(--text-white); font-weight: 700;">Cash on Delivery (Paiement à la livraison)</span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-orange" style="width: 100%; font-size: 1.1rem; padding: 1rem;" data-i18n="checkout_place_order">
+                PLACE ORDER NOW <i class="fa-solid fa-check-circle"></i>
+              </button>
+            </form>
+          </div>
+
+          <!-- Order Summary Column -->
+          <div class="glass-card" style="padding: 2rem; height: fit-content;">
+            <h3 style="color: var(--text-white); margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.8rem;">
+              Order Summary
+            </h3>
+            
+            <div id="checkout-cart-items-list" style="max-height: 280px; overflow-y: auto; margin-bottom: 1.5rem;"></div>
+
+            <!-- Coupon Code Form -->
+            <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem;">
+              <input type="text" id="coupon-code-input" placeholder="Promo Code (GAMER10)" style="flex: 1; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.6rem; border-radius: var(--radius-sm);">
+              <button onclick="applyCouponCode()" class="btn-secondary" style="padding: 0.6rem 1rem;">Apply</button>
+            </div>
+
+            <div class="cart-summary-row">
+              <span data-i18n="cart_subtotal">Subtotal:</span>
+              <span id="checkout-subtotal-val" style="font-weight: 700; color: #fff;">0 DH</span>
+            </div>
+            <div class="cart-summary-row">
+              <span data-i18n="cart_shipping">Shipping:</span>
+              <span id="checkout-shipping-val" style="color: var(--neon-blue); font-weight: 700;">FREE</span>
+            </div>
+            <div class="cart-summary-row" id="coupon-discount-row" style="display: none; color: #22c55e;">
+              <span>Promo Discount (10%):</span>
+              <span id="checkout-discount-val">-0 DH</span>
+            </div>
+
+            <div class="cart-total-row">
+              <span data-i18n="cart_total">Total:</span>
+              <span id="checkout-total-val">0 DH</span>
+            </div>
+
+            <button onclick="sendOrderViaWhatsApp()" class="btn-whatsapp" style="width: 100%; margin-top: 1rem;" data-i18n="cart_whatsapp_btn">
+              <i class="fa-brands fa-whatsapp"></i> ORDER VIA WHATSAPP
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER TRACKING VIEW -->
+    <section id="view-track" class="view-section" style="display: none;">
+      <div class="container">
+        <div class="tracking-wrap">
+          <div style="text-align: center; margin-bottom: 2rem;">
+            <h2 class="section-title text-gradient-blue" data-i18n="track_title">Order Tracking</h2>
+            <p style="color: var(--text-muted);" data-i18n="track_subtitle">Enter your Order ID and phone number to trace your shipment.</p>
+          </div>
+
+          <form onsubmit="handleTrackOrder(event)" style="display: flex; gap: 0.8rem; margin-bottom: 2rem;">
+            <input type="text" id="track-id-input" required placeholder="Order ID (e.g. GHM-2026-8921)" style="flex: 1; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.8rem; border-radius: var(--radius-sm);">
+            <input type="tel" id="track-phone-input" required placeholder="Phone Number" style="flex: 1; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.8rem; border-radius: var(--radius-sm);">
+            <button type="submit" class="btn-primary" data-i18n="track_btn">TRACK SHIPMENT</button>
+          </form>
+
+          <div id="tracking-results-box" style="display: none;">
+            <div class="glass-card" style="padding: 1.5rem; margin-bottom: 2rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <h3 id="track-res-id" style="color: var(--neon-blue); font-family: var(--font-heading);">GHM-2026-8921</h3>
+                  <div id="track-res-name" style="color: var(--text-white); font-weight: 600;">Youssef El Amrani</div>
+                </div>
+                <div id="track-res-status-badge" class="badge-tag" style="font-size: 0.9rem; padding: 0.4rem 1rem;">Out for Delivery</div>
+              </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="tracking-timeline">
+              <div id="step-pending" class="timeline-step completed">
+                <div class="step-icon-circle"><i class="fa-solid fa-receipt"></i></div>
+                <div style="font-size: 0.8rem; color: #fff; font-weight: 700;">Order Placed</div>
+              </div>
+              <div id="step-confirmed" class="timeline-step completed">
+                <div class="step-icon-circle"><i class="fa-solid fa-clipboard-check"></i></div>
+                <div style="font-size: 0.8rem; color: #fff; font-weight: 700;">Confirmed</div>
+              </div>
+              <div id="step-preparing" class="timeline-step completed">
+                <div class="step-icon-circle"><i class="fa-solid fa-box-open"></i></div>
+                <div style="font-size: 0.8rem; color: #fff; font-weight: 700;">Preparing</div>
+              </div>
+              <div id="step-shipped" class="timeline-step active">
+                <div class="step-icon-circle"><i class="fa-solid fa-truck"></i></div>
+                <div style="font-size: 0.8rem; color: #fff; font-weight: 700;">Out for Delivery</div>
+              </div>
+              <div id="step-delivered" class="timeline-step">
+                <div class="step-icon-circle"><i class="fa-solid fa-house-circle-check"></i></div>
+                <div style="font-size: 0.8rem; color: #fff; font-weight: 700;">Delivered</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMER ACCOUNT & WISHLIST VIEW -->
+    <section id="view-account" class="view-section" style="display: none;">
+      <div class="container" style="padding: 4rem 0;">
+        <div class="glass-card" style="max-width: 800px; margin: 0 auto; padding: 2.5rem;">
+          <div style="display: flex; gap: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 2rem;">
+            <button onclick="switchAccountTab('wishlist')" id="tab-btn-wishlist" class="btn-secondary active">Saved Wishlist</button>
+            <button onclick="switchAccountTab('orders')" id="tab-btn-orders" class="btn-secondary">My Orders</button>
+            <button onclick="switchAccountTab('profile')" id="tab-btn-profile" class="btn-secondary">My Profile</button>
+          </div>
+
+          <!-- Wishlist Tab -->
+          <div id="account-tab-wishlist">
+            <h3 style="color: var(--text-white); margin-bottom: 1.5rem;">My Saved Wishlist Items</h3>
+            <div id="wishlist-items-grid" class="products-grid"></div>
+          </div>
+
+          <!-- Orders Tab -->
+          <div id="account-tab-orders" style="display: none;">
+            <h3 style="color: var(--text-white); margin-bottom: 1.5rem;">Order History</h3>
+            <div id="customer-orders-list"></div>
+          </div>
+
+          <!-- Profile Tab -->
+          <div id="account-tab-profile" style="display: none;">
+            <h3 style="color: var(--text-white); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.6rem;">
+              <i class="fa-solid fa-id-card" style="color: var(--neon-blue);"></i> Personal Information & Profile Settings
+            </h3>
+            <form id="user-profile-form" onsubmit="saveUserProfile(event)">
+              <div style="margin-bottom: 1rem;">
+                <label style="display: block; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.3rem;">Full Name *</label>
+                <input type="text" id="profile-name-input" required placeholder="Your Full Name" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.7rem; border-radius: var(--radius-sm);">
+              </div>
+              <div style="margin-bottom: 1rem;">
+                <label style="display: block; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.3rem;">Email Address *</label>
+                <input type="email" id="profile-email-input" required placeholder="your.email@example.com" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.7rem; border-radius: var(--radius-sm);">
+              </div>
+
+              <!-- Password Field (Required for Admin & User Credentials) -->
+              <div style="margin-bottom: 1rem;">
+                <label style="display: block; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.3rem;">Password / كلمة السر *</label>
+                <div style="position: relative;">
+                  <input type="password" id="profile-password-input" placeholder="Enter password (e.g. Admin password or custom password)" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.7rem; padding-right: 2.8rem; border-radius: var(--radius-sm);">
+                  <button type="button" onclick="toggleProfilePasswordVisibility()" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 0.3rem; font-size: 1.1rem;" title="Show/Hide Password">
+                    <i id="profile-pass-toggle-icon" class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+                <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.3rem;">
+                  <i class="fa-solid fa-shield-halved" style="color: var(--neon-blue);"></i> Set or update password to log in directly without email link issues.
+                </div>
+              </div>
+              
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                <div>
+                  <label style="display: block; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.3rem;">Authentication Provider</label>
+                  <div id="profile-provider-badge" style="background: rgba(0, 240, 255, 0.08); border: 1px solid var(--border-color); padding: 0.7rem; border-radius: var(--radius-sm); color: var(--neon-blue); font-weight: 600; font-size: 0.9rem;">
+                    <i class="fa-solid fa-key"></i> Email / Password
+                  </div>
+                </div>
+                <div>
+                  <label style="display: block; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.3rem;">Account Role</label>
+                  <div id="profile-role-badge" style="background: rgba(34, 197, 94, 0.08); border: 1px solid var(--border-color); padding: 0.7rem; border-radius: var(--radius-sm); color: #22c55e; font-weight: 600; font-size: 0.9rem;">
+                    <i class="fa-solid fa-user-shield"></i> Customer
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <button type="submit" class="btn-primary" style="flex: 2; min-width: 180px;">
+                  <i class="fa-solid fa-floppy-disk"></i> Save Profile Changes
+                </button>
+                <button type="button" onclick="handleUserLogout()" class="btn-orange" style="flex: 1; min-width: 140px;">
+                  <i class="fa-solid fa-right-from-bracket"></i> Logout Account
+                </button>
+              </div>
+            </form>
+           <!-- CUSTOM PC BUILDER & COMPATIBILITY CHECKER VIEW -->
+    <section id="view-pcbuilder" class="view-section" style="display: none; padding: 3rem 0;">
+      <div class="container">
+        <!-- Section Header -->
+        <div style="text-align: center; max-width: 800px; margin: 0 auto 2.5rem auto;">
+          <span class="section-tagline" style="color: var(--neon-blue); font-weight: 800; letter-spacing: 2px;">
+            <i class="fa-solid fa-microchip"></i> SMART GAMING PC BUILDER
+          </span>
+          <h2 class="section-title text-gradient-blue" style="font-size: 2.2rem; margin-top: 0.4rem;">
+            BUILD YOUR CUSTOM PC (تجميعية البيسي الذكية)
+          </h2>
+          <p style="color: var(--text-silver); font-size: 0.95rem; line-height: 1.6;">
+            اختر مكونات تجميعتك الخطوة بخطوة. يتم حساب التكلفة الكلية واستهلاك الطاقة (Wattage) والتأكد من توافقية القطع 100% تلقائياً!
+          </p>
+
+          <!-- 1-Click Quick Preset Builds Ribbon -->
+          <div style="display: flex; gap: 0.8rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap;">
+            <button onclick="loadPCBuilderPreset('budget')" class="btn-secondary" style="background: rgba(0, 240, 255, 0.08); border-color: var(--neon-blue); color: #fff; font-size: 0.85rem; padding: 0.6rem 1.1rem; border-radius: 20px;">
+              ⚡ Budget Esports Starter (~7,499 DH)
+            </button>
+            <button onclick="loadPCBuilderPreset('pro')" class="btn-secondary" style="background: rgba(147, 51, 234, 0.12); border-color: var(--neon-purple); color: #fff; font-size: 0.85rem; padding: 0.6rem 1.1rem; border-radius: 20px;">
+              🔥 1440p High-FPS Pro (~14,899 DH)
+            </button>
+            <button onclick="loadPCBuilderPreset('extreme')" class="btn-secondary" style="background: rgba(255, 136, 0, 0.12); border-color: var(--neon-orange); color: #fff; font-size: 0.85rem; padding: 0.6rem 1.1rem; border-radius: 20px;">
+              👑 4K Ultra Monster (~25,999 DH)
+            </button>
+          </div>
+        </div>
+
+        <div class="pcbuilder-grid" style="display: grid; grid-template-columns: 1fr 380px; gap: 2rem; align-items: start;">
+          
+          <!-- Left Column: Component Selection Steps -->
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            
+            <!-- CPU Processor -->
+            <div class="glass-card" style="padding: 1.5rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h4 style="color: #fff; margin: 0; display: flex; align-items: center; gap: 0.6rem;">
+                  <i class="fa-solid fa-microchip" style="color: var(--neon-blue);"></i> 1. Processor (CPU)
+                </h4>
+                <span id="pc-selected-cpu-price" style="font-weight: 700; color: var(--neon-blue); font-size: 0.9rem;">0 DH</span>
+              </div>
+              <select id="pc-select-cpu" onchange="updatePCBuilderState()" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.75rem; border-radius: var(--radius-sm);">
+                <option value="">-- Choose CPU Processor --</option>
+                <option value="cpu-i5" data-price="2199" data-watt="65" data-socket="LGA1700" data-name="Intel Core i5-14400F (10 Cores / 16 Threads)">Intel Core i5-14400F (LGA1700) - 2,199 DH (65W)</option>
+                <option value="cpu-i7" data-price="4199" data-watt="125" data-socket="LGA1700" data-name="Intel Core i7-14700K (20 Cores / 28 Threads)">Intel Core i7-14700K (LGA1700) - 4,199 DH (125W)</option>
+                <option value="cpu-r5" data-price="2399" data-watt="65" data-socket="AM5" data-name="AMD Ryzen 5 7600X (6 Cores / 12 Threads)">AMD Ryzen 5 7600X (AM5) - 2,399 DH (65W)</option>
+                <option value="cpu-r7" data-price="4799" data-watt="120" data-socket="AM5" data-name="AMD Ryzen 7 7800X3D Esports King">AMD Ryzen 7 7800X3D (AM5) - 4,799 DH (120W)</option>
+              </select>
+            </div>
+
+            <!-- GPU Graphics Card -->
+            <div class="glass-card" style="padding: 1.5rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h4 style="color: #fff; margin: 0; display: flex; align-items: center; gap: 0.6rem;">
+                  <i class="fa-solid fa-gamepad" style="color: var(--neon-purple);"></i> 2. Graphics Card (GPU)
+                </h4>
+                <span id="pc-selected-gpu-price" style="font-weight: 700; color: var(--neon-purple); font-size: 0.9rem;">0 DH</span>
+              </div>
+              <select id="pc-select-gpu" onchange="updatePCBuilderState()" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.75rem; border-radius: var(--radius-sm);">
+                <option value="">-- Choose Graphics Card (GPU) --</option>
+                <option value="gpu-4060" data-price="3899" data-watt="115" data-name="NVIDIA GeForce RTX 4060 8GB GDDR6">NVIDIA RTX 4060 8GB - 3,899 DH (115W)</option>
+                <option value="gpu-4070" data-price="7299" data-watt="220" data-name="NVIDIA GeForce RTX 4070 Super 12GB GDDR6X">NVIDIA RTX 4070 Super 12GB - 7,299 DH (220W)</option>
+                <option value="gpu-4080" data-price="12999" data-watt="320" data-name="NVIDIA GeForce RTX 4080 Super 16GB GDDR6X">NVIDIA RTX 4080 Super 16GB - 12,999 DH (320W)</option>
+                <option value="gpu-4090" data-price="22999" data-watt="450" data-name="NVIDIA GeForce RTX 4090 24GB GDDR6X Extreme">NVIDIA RTX 4090 24GB Monster - 22,999 DH (450W)</option>
+              </select>
+            </div>
+
+            <!-- Motherboard -->
+            <div class="glass-card" style="padding: 1.5rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h4 style="color: #fff; margin: 0; display: flex; align-items: center; gap: 0.6rem;">
+                  <i class="fa-solid fa-server" style="color: var(--neon-blue);"></i> 3. Motherboard
+                </h4>
+                <span id="pc-selected-mobo-price" style="font-weight: 700; color: var(--neon-blue); font-size: 0.9rem;">0 DH</span>
+              </div>
+              <select id="pc-select-mobo" onchange="updatePCBuilderState()" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.75rem; border-radius: var(--radius-sm);">
+                <option value="">-- Choose Motherboard --</option>
+                <option value="mobo-b760" data-price="1899" data-watt="35" data-socket="LGA1700" data-ddr="DDR5" data-name="ASUS TUF Gaming B760-Plus WiFi DDR5">ASUS TUF B760-Plus WiFi (LGA1700 / DDR5) - 1,899 DH</option>
+                <option value="mobo-z790" data-price="3499" data-watt="50" data-socket="LGA1700" data-ddr="DDR5" data-name="MSI MAG Z790 Tomahawk WiFi DDR5">MSI Z790 Tomahawk WiFi (LGA1700 / DDR5) - 3,499 DH</option>
+                <option value="mobo-b650" data-price="2199" data-watt="40" data-socket="AM5" data-ddr="DDR5" data-name="GIGABYTE B650 AORUS Elite AX DDR5">GIGABYTE B650 AORUS Elite (AM5 / DDR5) - 2,199 DH</option>
+              </select>
+            </div>
+
+            <!-- RAM Memory -->
+            <div class="glass-card" style="padding: 1.5rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h4 style="color: #fff; margin: 0; display: flex; align-items: center; gap: 0.6rem;">
+                  <i class="fa-solid fa-memory" style="color: var(--neon-orange);"></i> 4. RAM Memory (DDR5)
+                </h4>
+                <span id="pc-selected-ram-price" style="font-weight: 700; color: var(--neon-orange); font-size: 0.9rem;">0 DH</span>
+              </div>
+              <select id="pc-select-ram" onchange="updatePCBuilderState()" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.75rem; border-radius: var(--radius-sm);">
+                <option value="">-- Choose RAM Memory --</option>
+                <option value="ram-16" data-price="899" data-watt="10" data-ddr="DDR5" data-name="Corsair Vengeance DDR5 16GB (1x16GB) 5600MHz">16GB DDR5 Corsair 5600MHz - 899 DH</option>
+                <option value="ram-32" data-price="1499" data-watt="15" data-ddr="DDR5" data-name="Corsair Vengeance RGB DDR5 32GB (2x16GB) 6000MHz CL30">32GB DDR5 Corsair RGB 6000MHz - 1,499 DH</option>
+                <option value="ram-64" data-price="2899" data-watt="25" data-ddr="DDR5" data-name="G.SKILL Trident Z5 RGB DDR5 64GB (2x32GB) 6400MHz">64GB DDR5 G.SKILL RGB 6400MHz - 2,899 DH</option>
+              </select>
+            </div>
+
+            <!-- NVMe SSD Storage -->
+            <div class="glass-card" style="padding: 1.5rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h4 style="color: #fff; margin: 0; display: flex; align-items: center; gap: 0.6rem;">
+                  <i class="fa-solid fa-hard-drive" style="color: var(--neon-blue);"></i> 5. NVMe M.2 SSD Storage
+                </h4>
+                <span id="pc-selected-ssd-price" style="font-weight: 700; color: var(--neon-blue); font-size: 0.9rem;">0 DH</span>
+              </div>
+              <select id="pc-select-ssd" onchange="updatePCBuilderState()" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.75rem; border-radius: var(--radius-sm);">
+                <option value="">-- Choose NVMe SSD Storage --</option>
+                <option value="ssd-1tb" data-price="799" data-watt="8" data-name="Kingston NV2 1TB NVMe M.2 PCIe 4.0 SSD (3500MB/s)">Kingston NV2 1TB NVMe M.2 - 799 DH</option>
+                <option value="ssd-2tb" data-price="1699" data-watt="10" data-name="Samsung 990 PRO 2TB NVMe M.2 PCIe 4.0 (7450MB/s)">Samsung 990 PRO 2TB NVMe - 1,699 DH</option>
+              </select>
+            </div>
+
+            <!-- Power Supply (PSU) -->
+            <div class="glass-card" style="padding: 1.5rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h4 style="color: #fff; margin: 0; display: flex; align-items: center; gap: 0.6rem;">
+                  <i class="fa-solid fa-plug" style="color: var(--neon-orange);"></i> 6. Power Supply (PSU)
+                </h4>
+                <span id="pc-selected-psu-price" style="font-weight: 700; color: var(--neon-orange); font-size: 0.9rem;">0 DH</span>
+              </div>
+              <select id="pc-select-psu" onchange="updatePCBuilderState()" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.75rem; border-radius: var(--radius-sm);">
+                <option value="">-- Choose Power Supply (PSU) --</option>
+                <option value="psu-650" data-price="899" data-capacity="650" data-name="MSI MAG A650BN 650W 80+ Bronze">MSI MAG 650W 80+ Bronze - 899 DH</option>
+                <option value="psu-750" data-price="1299" data-capacity="750" data-name="Corsair RM750e 750W 80+ Gold Fully Modular ATX 3.0">Corsair RM750e 750W Gold - 1,299 DH</option>
+                <option value="psu-850" data-price="1699" data-capacity="850" data-name="Corsair RM850x 850W 80+ Gold Fully Modular">Corsair RM850x 850W Gold - 1,699 DH</option>
+                <option value="psu-1000" data-price="2399" data-capacity="1000" data-name="Corsair RM1000e 1000W 80+ Gold Fully Modular ATX 3.0">Corsair RM1000e 1000W Gold Monster - 2,399 DH</option>
+              </select>
+            </div>
+
+            <!-- Case & Cooling -->
+            <div class="glass-card" style="padding: 1.5rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h4 style="color: #fff; margin: 0; display: flex; align-items: center; gap: 0.6rem;">
+                  <i class="fa-solid fa-fan" style="color: var(--neon-purple);"></i> 7. Gaming Case & Liquid Cooler
+                </h4>
+                <span id="pc-selected-case-price" style="font-weight: 700; color: var(--neon-purple); font-size: 0.9rem;">0 DH</span>
+              </div>
+              <select id="pc-select-case" onchange="updatePCBuilderState()" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.75rem; border-radius: var(--radius-sm);">
+                <option value="">-- Choose Case & Liquid Cooler --</option>
+                <option value="case-h6" data-price="1999" data-watt="25" data-name="NZXT H6 Flow RGB White + Kraken 240 RGB Liquid Cooler">NZXT H6 Flow Dual Chamber + Kraken 240 AIO - 1,999 DH</option>
+                <option value="case-msi" data-price="1399" data-watt="20" data-name="MSI MAG FORGE 120R Airflow RGB Case + 360mm AIO Cooler">MSI MAG FORGE 120R ARGB Case + AIO - 1,399 DH</option>
+              </select>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Live Build Summary & Compatibility Sticky Card -->
+          <div class="glass-card" style="padding: 1.8rem; position: sticky; top: 90px; border: 1px solid var(--border-neon); box-shadow: 0 10px 35px rgba(0, 240, 255, 0.2);">
+            <h3 style="color: #fff; margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between;">
+              <span><i class="fa-solid fa-receipt" style="color: var(--neon-blue);"></i> Build Summary</span>
+              <span id="pc-total-price" style="color: var(--neon-blue); font-family: var(--font-heading); font-size: 1.4rem; font-weight: 800;">0 DH</span>
+            </h3>
+
+            <!-- Wattage & Compatibility Status Indicator -->
+            <div style="background: rgba(0,0,0,0.4); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 1.2rem;">
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-silver); margin-bottom: 0.4rem;">
+                <span>Estimated Wattage:</span>
+                <strong id="pc-wattage-text" style="color: #fff;">0 W</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-silver); margin-bottom: 0.6rem;">
+                <span>Compatibility Check:</span>
+                <span id="pc-compat-badge" style="color: #22c55e; font-weight: 700;">🟢 Select Components</span>
+              </div>
+              <div id="pc-compat-details" style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.4;"></div>
+            </div>
+
+            <!-- Specs Items List -->
+            <div style="margin-bottom: 1.5rem;">
+              <label style="display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; font-weight: 700; text-transform: uppercase;">Selected Build Parts:</label>
+              <ul id="pc-build-specs-list" style="list-style: none; padding: 0; margin: 0; font-size: 0.82rem; color: var(--text-silver); display: flex; flex-direction: column; gap: 0.4rem;">
+                <li style="color: var(--text-muted);">No components selected yet.</li>
+              </ul>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+              <button onclick="orderPCBuildViaWhatsApp()" class="btn-whatsapp" style="width: 100%; padding: 0.85rem; font-weight: 800; font-size: 0.92rem;">
+                <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i> ORDER BUILD VIA WHATSAPP
+              </button>
+              <button onclick="addPCBuildToCart()" class="btn-primary" style="width: 100%; padding: 0.85rem; font-weight: 800; font-size: 0.9rem;">
+                <i class="fa-solid fa-cart-plus"></i> ADD ENTIRE BUILD TO CART
+              </button>
+              <button onclick="resetPCBuilder()" class="btn-secondary" style="width: 100%; font-size: 0.8rem; padding: 0.5rem;">
+                <i class="fa-solid fa-rotate-left"></i> Reset Selection
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT US VIEW -->
+    <section id="view-about" class="view-section" style="display: none;">
+      <div class="container" style="padding: 4rem 0;">
+        <div class="glass-card" style="max-width: 900px; margin: 0 auto; padding: 3rem;">
+          <span class="section-tagline">OUR STORY & MISSION</span>
+          <h2 class="section-title text-gradient-blue" style="margin-bottom: 1.5rem;">ABOUT GAMING HUB MA</h2>
+          <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-silver); margin-bottom: 1.5rem;">
+            <strong>GAMING HUB MA</strong> is Morocco's premier online store dedicated exclusively to gaming gear and PC accessories. Founded by passionate Moroccan esports gamers, our mission is to provide authentic, top-tier gaming peripherals at competitive prices with local support.
+          </p>
+          <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 2rem;">
+            We partner directly with world-renowned brands including Logitech G, Razer, and Blue Yeti to bring you 100% genuine products backed by official local warranties and lightning-fast 24-48h Cash on Delivery across all 12 regions of Morocco.
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem;">
+            <div style="text-align: center; padding: 1.5rem; background: rgba(255,255,255,0.03); border-radius: var(--radius-md);">
+              <i class="fa-solid fa-medal" style="font-size: 2.2rem; color: var(--neon-blue); margin-bottom: 0.8rem;"></i>
+              <h4 style="color: #fff;">100% Authentic</h4>
+              <p style="font-size: 0.82rem; color: var(--text-muted);">Official brand warranty in Morocco</p>
+            </div>
+            <div style="text-align: center; padding: 1.5rem; background: rgba(255,255,255,0.03); border-radius: var(--radius-md);">
+              <i class="fa-solid fa-truck-fast" style="font-size: 2.2rem; color: var(--neon-purple); margin-bottom: 0.8rem;"></i>
+              <h4 style="color: #fff;">24-48h Delivery</h4>
+              <p style="font-size: 0.82rem; color: var(--text-muted);">Express shipping to all Moroccan cities</p>
+            </div>
+            <div style="text-align: center; padding: 1.5rem; background: rgba(255,255,255,0.03); border-radius: var(--radius-md);">
+              <i class="fa-solid fa-headset" style="font-size: 2.2rem; color: var(--neon-orange); margin-bottom: 0.8rem;"></i>
+              <h4 style="color: #fff;">Local Support</h4>
+              <p style="font-size: 0.82rem; color: var(--text-muted);">7/7 Customer assistance via WhatsApp</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT VIEW -->
+    <section id="view-contact" class="view-section" style="display: none;">
+      <div class="container" style="padding: 4rem 0;">
+        <div class="section-header">
+          <span class="section-tagline">WE ARE HERE TO HELP</span>
+          <h2 class="section-title text-gradient-purple">GET IN TOUCH</h2>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 2.5rem; max-width: 1000px; margin: 0 auto;">
+          <div class="glass-card" style="padding: 2rem;">
+            <h3 style="color: var(--text-white); margin-bottom: 1.5rem;">Contact Details</h3>
+            
+            <div style="display: flex; flex-direction: column; gap: 1.2rem;">
+              <a href="https://wa.me/34643744122" target="_blank" class="btn-whatsapp" style="justify-content: flex-start; background: #25D366;">
+                <i class="fa-brands fa-whatsapp" style="font-size: 1.4rem;"></i> WhatsApp 1: +34 643 74 41 22
+              </a>
+              <a href="https://wa.me/212693889253" target="_blank" class="btn-whatsapp" style="justify-content: flex-start;">
+                <i class="fa-brands fa-whatsapp" style="font-size: 1.4rem;"></i> WhatsApp 2: +212 6 93 88 92 53
+              </a>
+              <div style="display: flex; align-items: center; gap: 1rem; color: var(--text-silver);">
+                <i class="fa-solid fa-phone" style="color: var(--neon-blue); font-size: 1.2rem;"></i>
+                <span>Phone: +34 643 74 41 22 / +212 693 88 92 53</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 1rem; color: var(--text-silver);">
+                <i class="fa-solid fa-envelope" style="color: var(--neon-purple); font-size: 1.2rem;"></i>
+                <span>Email: gaming.hub.ma@gmail.com</span>
+              </div>
+              <a href="https://www.instagram.com/gaming_hub.ma" target="_blank" style="display: flex; align-items: center; gap: 1rem; color: var(--text-silver);">
+                <i class="fa-brands fa-instagram" style="color: #e1306c; font-size: 1.2rem;"></i>
+                <span>Instagram: @gaming_hub.ma</span>
+              </a>
+              <div style="display: flex; align-items: center; gap: 1rem; color: var(--text-silver);">
+                <i class="fa-solid fa-location-dot" style="color: var(--neon-orange); font-size: 1.2rem;"></i>
+                <span>Showroom: Boulevard Zerktouni, Casablanca, Morocco</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card" style="padding: 2rem;">
+            <h3 style="color: var(--text-white); margin-bottom: 1.5rem;">Send Us a Message</h3>
+            <form onsubmit="alert('Thank you! Your message has been sent to GAMING HUB MA.'); return false;">
+              <div style="margin-bottom: 1rem;">
+                <input type="text" required placeholder="Your Name" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.8rem; border-radius: var(--radius-sm);">
+              </div>
+              <div style="margin-bottom: 1rem;">
+                <input type="email" required placeholder="Your Email" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.8rem; border-radius: var(--radius-sm);">
+              </div>
+              <div style="margin-bottom: 1rem;">
+                <textarea required rows="4" placeholder="Your Message or Inquiry..." style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.8rem; border-radius: var(--radius-sm);"></textarea>
+              </div>
+              <button class="btn-primary" style="width: 100%;">SEND MESSAGE</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD VIEW -->
+    <section id="view-admin" class="view-section" style="display: none;">
+      <div class="container admin-wrap">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+          <h2 class="section-title text-gradient-blue" data-i18n="admin_title">Store Management Dashboard</h2>
+          <div style="display: flex; gap: 0.8rem; align-items: center;">
+            <button onclick="openAddProductModal()" class="btn-orange" data-i18n="admin_add_product">
+              <i class="fa-solid fa-plus"></i> Add New Product
+            </button>
+            <button onclick="handleAdminLogout()" class="btn-secondary" style="font-size: 0.85rem;">
+              <i class="fa-solid fa-right-from-bracket"></i> Logout (gaming.hub.ma@gmail.com)
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin Stats Summary -->
+        <div class="admin-stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-money-bill-trend-up"></i></div>
+            <div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);" data-i18n="admin_total_sales">Total Sales</div>
+              <div id="stat-revenue" style="font-family: var(--font-heading); font-size: 1.4rem; color: #fff; font-weight: 800;">9,097 DH</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-cart-flatbed"></i></div>
+            <div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);" data-i18n="admin_total_orders">Total Orders</div>
+              <div id="stat-orders-count" style="font-family: var(--font-heading); font-size: 1.4rem; color: #fff; font-weight: 800;">2</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+            <div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);" data-i18n="admin_total_products">Active Products</div>
+              <div id="stat-products-count" style="font-family: var(--font-heading); font-size: 1.4rem; color: #fff; font-weight: 800;">24</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Orders Taskboard & Orders Management Section -->
+        <div class="glass-card" style="padding: 1.5rem; margin-bottom: 2.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
+            <div>
+              <h3 style="color: var(--text-white); margin: 0; display: flex; align-items: center; gap: 0.6rem;" data-i18n="admin_orders_tab">
+                <i class="fa-solid fa-list-check" style="color: var(--neon-blue);"></i> Admin Orders Taskboard
+              </h3>
+              <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.2rem;">
+                Live Kanban taskboard of all purchases & orders saved from website.
+              </p>
+            </div>
+
+            <!-- View Toggle Switcher & Clear Orders Button -->
+            <div style="display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap;">
+              <button type="button" onclick="clearAllAdminOrders()" class="btn-secondary" style="font-size: 0.78rem; padding: 0.4rem 0.8rem; background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.4); color: #ef4444;" title="Purge all fake / test orders">
+                <i class="fa-solid fa-trash-can"></i> Clear All Orders
+              </button>
+              <div style="display: flex; gap: 0.5rem; background: rgba(0,0,0,0.3); padding: 0.3rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                <button type="button" id="btn-view-taskboard" onclick="switchAdminOrdersView('taskboard')" class="admin-view-toggle active">
+                  <i class="fa-solid fa-table-columns"></i> Taskboard View
+                </button>
+                <button type="button" id="btn-view-table" onclick="switchAdminOrdersView('table')" class="admin-view-toggle">
+                  <i class="fa-solid fa-list"></i> Table View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Taskboard View Container (Kanban Grid) -->
+          <div id="admin-taskboard-container" class="taskboard-grid">
+            <!-- Column 1: Pending / New Orders -->
+            <div class="taskboard-col">
+              <div class="taskboard-col-header col-pending">
+                <span class="col-title"><i class="fa-solid fa-clock"></i> New Orders (Pending)</span>
+                <span id="taskboard-count-pending" class="col-badge">0</span>
+              </div>
+              <div id="taskboard-list-pending" class="taskboard-cards-list"></div>
+            </div>
+
+            <!-- Column 2: In Progress / Preparing -->
+            <div class="taskboard-col">
+              <div class="taskboard-col-header col-preparing">
+                <span class="col-title"><i class="fa-solid fa-boxes-packing"></i> Preparing (قيد التحضير)</span>
+                <span id="taskboard-count-preparing" class="col-badge">0</span>
+              </div>
+              <div id="taskboard-list-preparing" class="taskboard-cards-list"></div>
+            </div>
+
+            <!-- Column 3: Out for Delivery / Shipped -->
+            <div class="taskboard-col">
+              <div class="taskboard-col-header col-shipped">
+                <span class="col-title"><i class="fa-solid fa-truck-fast"></i> Out for Delivery</span>
+                <span id="taskboard-count-shipped" class="col-badge">0</span>
+              </div>
+              <div id="taskboard-list-shipped" class="taskboard-cards-list"></div>
+            </div>
+
+            <!-- Column 4: Delivered / Completed -->
+            <div class="taskboard-col">
+              <div class="taskboard-col-header col-delivered">
+                <span class="col-title"><i class="fa-solid fa-circle-check"></i> Delivered (تم التسليم)</span>
+                <span id="taskboard-count-delivered" class="col-badge">0</span>
+              </div>
+              <div id="taskboard-list-delivered" class="taskboard-cards-list"></div>
+            </div>
+          </div>
+
+          <!-- Table View Container -->
+          <div id="admin-table-container-wrap" style="display: none;">
+            <div class="admin-table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>City</th>
+                    <th>Total</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-orders-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Products Table Section -->
+        <div class="glass-card" style="padding: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.2rem;">
+            <h3 style="color: var(--text-white); margin: 0; display: flex; align-items: center; gap: 0.5rem;" data-i18n="admin_products_tab">
+              <i class="fa-solid fa-boxes-stacked" style="color: var(--neon-blue);"></i> Products Catalog
+            </h3>
+            <button onclick="openAddProductModal()" class="btn-primary" style="padding: 0.55rem 1.3rem; font-size: 0.88rem;">
+              <i class="fa-solid fa-square-plus"></i> Add New Product
+            </button>
+          </div>
+
+          <!-- Product Management Toolbar (Search, Filter, Sort) -->
+          <div class="admin-toolbar" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.8rem; margin-bottom: 1.2rem; background: rgba(0,0,0,0.25); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+            <div>
+              <label style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 0.2rem;">🔍 Search Products</label>
+              <input type="text" id="admin-prod-search" placeholder="Search by name, brand..." oninput="renderAdminProductsTable()" style="width: 100%; height: 36px; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; border-radius: var(--radius-sm); font-size: 0.85rem; padding: 0 0.6rem;">
+            </div>
+
+            <div>
+              <label style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 0.2rem;">📂 Category</label>
+              <select id="admin-filter-category" onchange="renderAdminProductsTable()" style="width: 100%; height: 36px; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; border-radius: var(--radius-sm); font-size: 0.85rem; padding: 0 0.5rem;">
+                <option value="ALL">All Categories</option>
+                <option value="Mice">Mice</option>
+                <option value="Keyboards">Keyboards</option>
+                <option value="Headsets">Headsets</option>
+                <option value="Microphones">Microphones</option>
+                <option value="Controllers">Controllers</option>
+                <option value="Gaming Chairs">Gaming Chairs</option>
+                <option value="Webcams">Webcams</option>
+                <option value="Mousepads">Mousepads</option>
+                <option value="Consoles">Consoles</option>
+                <option value="Laptops">Laptops</option>
+              </select>
+            </div>
+
+            <div>
+              <label style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 0.2rem;">🏷️ Brand</label>
+              <select id="admin-filter-brand" onchange="renderAdminProductsTable()" style="width: 100%; height: 36px; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; border-radius: var(--radius-sm); font-size: 0.85rem; padding: 0 0.5rem;">
+                <option value="ALL">All Brands</option>
+              </select>
+            </div>
+
+            <div>
+              <label style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 0.2rem;">🎮 Platform</label>
+              <select id="admin-filter-platform" onchange="renderAdminProductsTable()" style="width: 100%; height: 36px; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; border-radius: var(--radius-sm); font-size: 0.85rem; padding: 0 0.5rem;">
+                <option value="ALL">All Platforms</option>
+                <option value="PC">PC</option>
+                <option value="PlayStation">PlayStation</option>
+                <option value="Xbox">Xbox</option>
+                <option value="Nintendo">Nintendo</option>
+                <option value="Universal">Universal</option>
+              </select>
+            </div>
+
+            <div>
+              <label style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 0.2rem;">📊 Stock Status</label>
+              <select id="admin-filter-stock" onchange="renderAdminProductsTable()" style="width: 100%; height: 36px; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; border-radius: var(--radius-sm); font-size: 0.85rem; padding: 0 0.5rem;">
+                <option value="ALL">All Stock</option>
+                <option value="in_stock">🟢 In Stock</option>
+                <option value="low_stock">🟡 Low Stock</option>
+                <option value="out_of_stock">🔴 Out of Stock</option>
+              </select>
+            </div>
+
+            <div>
+              <label style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 0.2rem;">↕️ Sort By</label>
+              <select id="admin-sort-products" onchange="renderAdminProductsTable()" style="width: 100%; height: 36px; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; border-radius: var(--radius-sm); font-size: 0.85rem; padding: 0 0.5rem;">
+                <option value="newest">Date Added / Newest</option>
+                <option value="name_asc">Name (A-Z)</option>
+                <option value="name_desc">Name (Z-A)</option>
+                <option value="price_asc">Price (Low to High)</option>
+                <option value="price_desc">Price (High to Low)</option>
+                <option value="bestseller">Best Selling</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="admin-table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category / Brand</th>
+                  <th>Price</th>
+                  <th>Stock Status</th>
+                  <th style="text-align: center;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin Stock Notification & Promo Announcement Manager (Image 3 Taskboard Config) -->
+        <div id="admin-announcement-box" class="glass-card" style="padding: 1.8rem; margin-top: 2.5rem; border: 1px solid var(--border-neon); box-shadow: 0 10px 30px rgba(0, 240, 255, 0.15);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+            <div>
+              <h3 style="color: var(--text-white); margin: 0; display: flex; align-items: center; gap: 0.6rem;">
+                <i class="fa-solid fa-bullhorn" style="color: var(--neon-blue);"></i> Admin Stock Notification & Promo Announcement Manager
+              </h3>
+              <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 0.2rem;">
+                Configure the pop-up notification modal shown to users when new stock arrives or when they enter the site.
+              </p>
+            </div>
+            <div style="display: flex; gap: 0.6rem; align-items: center;">
+              <span style="font-size: 0.85rem; color: var(--text-silver); font-weight: 600;">Status:</span>
+              <label class="toggle-switch" style="display: inline-flex; align-items: center; cursor: pointer; gap: 0.4rem;">
+                <input type="checkbox" id="admin-announcement-active" checked style="width: 18px; height: 18px; accent-color: var(--neon-blue);">
+                <span style="color: var(--neon-blue); font-weight: 700; font-size: 0.85rem;">Active (ON)</span>
+              </label>
+            </div>
+          </div>
+
+          <div style="background: rgba(0,0,0,0.25); padding: 1.2rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 1.5rem;">
+            <!-- Select product from catalog shortcut -->
+            <div style="margin-bottom: 1rem;">
+              <label style="display: block; font-size: 0.82rem; color: var(--neon-blue); font-weight: 700; margin-bottom: 0.3rem;">
+                <i class="fa-solid fa-magic"></i> Quick Auto-Fill from Stock Catalog:
+              </label>
+              <select id="admin-announcement-select-product" onchange="autoFillAnnouncementFromStock(this.value)" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.6rem; border-radius: var(--radius-sm);">
+                <option value="">-- Choose a Product to Notify Users About --</option>
+              </select>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+              <div>
+                <label style="display: block; font-size: 0.82rem; color: var(--text-silver); margin-bottom: 0.3rem;">Badge Header Text (e.g. NEW RELEASE)</label>
+                <input type="text" id="admin-announcement-badge" value="NEW RELEASE" placeholder="e.g. NEW RELEASE / BACK IN STOCK" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.6rem; border-radius: var(--radius-sm);">
+              </div>
+
+              <div>
+                <label style="display: block; font-size: 0.82rem; color: var(--text-silver); margin-bottom: 0.3rem;">Product / Announcement Title</label>
+                <input type="text" id="admin-announcement-title" value="Logitech PRO X SUPERLIGHT 2 DEX" placeholder="Product Name" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.6rem; border-radius: var(--radius-sm);">
+              </div>
+
+              <div>
+                <label style="display: block; font-size: 0.82rem; color: var(--text-silver); margin-bottom: 0.3rem;">Price (DH)</label>
+                <input type="text" id="admin-announcement-price" value="1,899 DH" placeholder="e.g. 1,899 DH" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.6rem; border-radius: var(--radius-sm);">
+              </div>
+
+              <div>
+                <label style="display: block; font-size: 0.82rem; color: var(--text-silver); margin-bottom: 0.3rem;">Product Image Path / URL</label>
+                <input type="text" id="admin-announcement-image" value="PIC PRODUITS/pro-x-superlight-2-dex-mouse-profile-left-angle-black-gallery-4-2-award.png" placeholder="Image URL" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.6rem; border-radius: var(--radius-sm);">
+              </div>
+            </div>
+
+            <div style="margin-top: 1rem;">
+              <label style="display: block; font-size: 0.82rem; color: var(--text-silver); margin-bottom: 0.3rem;">Stock Alert Message / Description (Optional)</label>
+              <textarea id="admin-announcement-desc" rows="2" placeholder="e.g. وصلت كمية جديدة للمخزن! اطلبها الآن قبل نفاد الكمية..." style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.6rem; border-radius: var(--radius-sm);"></textarea>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <button onclick="saveAdminAnnouncementNotification()" class="btn-primary" style="flex: 2; min-width: 220px;">
+              <i class="fa-solid fa-paper-plane"></i> PUBLISH / SAVE NOTIFICATION
+            </button>
+            <button onclick="previewAnnouncementNotification()" class="btn-secondary" style="flex: 1; min-width: 160px;">
+              <i class="fa-solid fa-eye"></i> LIVE PREVIEW MODAL
+            </button>
+            <button onclick="resetUserAnnouncementDismissals()" class="btn-secondary" style="flex: 1; min-width: 180px; background: rgba(255, 136, 0, 0.15); border-color: var(--neon-orange); color: var(--neon-orange);">
+              <i class="fa-solid fa-rotate-left"></i> RESET USER DISMISSALS
+            </button>
+          </div>
+        </div>
+
+        <!-- Store Visual Theme & Effects Customizer -->
+        <div id="admin-customizer-box" class="glass-card" style="padding: 1.8rem; margin-top: 2.5rem;">
+          <h3 style="color: var(--text-white); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.6rem;">
+            <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--neon-blue);"></i> AI Store Theme & Visual Effects Customizer
+          </h3>
+          <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.5rem;">Change store preset themes, accent colors, neon glow effects, and visual styling in realtime.</p>
+          
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
+            <div>
+              <label style="display: block; font-size: 0.85rem; color: var(--text-silver); margin-bottom: 0.4rem;">Theme Presets</label>
+              <select id="theme-preset-select" class="sort-select" style="width: 100%;" onchange="applyThemePreset(this.value)">
+                <option value="cyberpunk">Electric Cyberpunk (Blue/Purple)</option>
+                <option value="razer">Razer Viper Green</option>
+                <option value="purple">Esports Purple Pulse</option>
+                <option value="flame">Neon Flame Red</option>
+                <option value="gold">Gold Luxury Royale</option>
+              </select>
+            </div>
+
+            <div>
+              <label style="display: block; font-size: 0.85rem; color: var(--text-silver); margin-bottom: 0.4rem;">Primary Accent Color</label>
+              <input type="color" id="theme-color-primary" value="#00f0ff" style="width: 100%; height: 38px; background: transparent; border: 1px solid var(--border-color); border-radius: var(--radius-sm); cursor: pointer;" onchange="updateCustomTheme()">
+            </div>
+
+            <div>
+              <label style="display: block; font-size: 0.85rem; color: var(--text-silver); margin-bottom: 0.4rem;">Glow Intensity</label>
+              <input type="range" id="theme-glow-range" min="0.1" max="1" step="0.1" value="0.4" style="width: 100%; accent-color: var(--neon-blue);" oninput="updateCustomTheme()">
+            </div>
+          </div>
+
+          <button onclick="saveCustomTheme()" class="btn-primary">
+            <i class="fa-solid fa-floppy-disk"></i> SAVE & APPLY THEME
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PRODUCT DETAIL / QUICK VIEW MODAL -->
+  <div id="product-modal" class="modal-overlay">
+    <div class="modal-container">
+      <button onclick="closeProductModal()" class="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+      <div id="modal-product-content" class="product-detail-grid"></div>
+    </div>
+  </div>
+
+  <!-- 3D MECHANICAL SWITCH SOUND TESTER MODAL (مُحاكي صوت المفاتيح والسويتشات) -->
+  <div id="switch-sound-modal" class="modal-overlay">
+    <div class="switch-modal-container glass-card">
+      <button onclick="closeSwitchSoundModal()" class="modal-close-btn" title="Close Tester"><i class="fa-solid fa-xmark"></i></button>
+
+      <!-- Modal Header -->
+      <div class="switch-modal-header">
+        <div class="switch-header-badge">
+          <i class="fa-solid fa-headphones"></i> <span>3D AUDIO SIMULATOR</span>
+        </div>
+        <h2 class="switch-header-title">
+          <span class="text-gradient-blue">3D Mechanical Switch Sound Tester</span>
+          <span class="ar-title">مُحاكي صوت المفاتيح والسويتشات</span>
+        </h2>
+        <p class="switch-header-sub">
+          اختر نوع السويتش، جرب الصوت الفعلي ثلاثي الأبعاد، واكتشف السويتش المناسب لأسلوب لعبك قبل الشراء!
+        </p>
+      </div>
+
+      <!-- Switch Selector Pills Ribbon -->
+      <div class="switch-pills-scroll">
+        <button class="switch-pill-btn active" data-switch="red" onclick="selectSwitchType('red')">
+          <span class="pill-color-dot red"></span>
+          <div class="pill-info">
+            <span class="pill-name">Red Linear</span>
+            <span class="pill-sub">Smooth & Quiet (45g)</span>
+          </div>
+        </button>
+
+        <button class="switch-pill-btn" data-switch="blue" onclick="selectSwitchType('blue')">
+          <span class="pill-color-dot blue"></span>
+          <div class="pill-info">
+            <span class="pill-name">Blue Clicky</span>
+            <span class="pill-sub">Crisp Click (60g)</span>
+          </div>
+        </button>
+
+        <button class="switch-pill-btn" data-switch="brown" onclick="selectSwitchType('brown')">
+          <span class="pill-color-dot brown"></span>
+          <div class="pill-info">
+            <span class="pill-name">Brown Tactile</span>
+            <span class="pill-sub">Tactile Bump (55g)</span>
+          </div>
+        </button>
+
+        <button class="switch-pill-btn" data-switch="yellow" onclick="selectSwitchType('yellow')">
+          <span class="pill-color-dot yellow"></span>
+          <div class="pill-info">
+            <span class="pill-name">Gateron Yellow</span>
+            <span class="pill-sub">Pre-Lubed Thock (50g)</span>
+          </div>
+        </button>
+
+        <button class="switch-pill-btn" data-switch="silent" onclick="selectSwitchType('silent')">
+          <span class="pill-color-dot silent"></span>
+          <div class="pill-info">
+            <span class="pill-name">Silent Pink</span>
+            <span class="pill-sub">Dampened Quiet (40g)</span>
+          </div>
+        </button>
+
+        <button class="switch-pill-btn" data-switch="optical" onclick="selectSwitchType('optical')">
+          <span class="pill-color-dot optical"></span>
+          <div class="pill-info">
+            <span class="pill-name">Optical / Magnetic</span>
+            <span class="pill-sub">Rapid Trigger (35g)</span>
+          </div>
+        </button>
+
+        <button class="switch-pill-btn" data-switch="black" onclick="selectSwitchType('black')">
+          <span class="pill-color-dot black"></span>
+          <div class="pill-info">
+            <span class="pill-name">Black Heavy</span>
+            <span class="pill-sub">Heavy Bass (60g)</span>
+          </div>
+        </button>
+
+        <button class="switch-pill-btn" data-switch="silver" onclick="selectSwitchType('silver')">
+          <span class="pill-color-dot silver"></span>
+          <div class="pill-info">
+            <span class="pill-name">Speed Silver</span>
+            <span class="pill-sub">Short 1.2mm (45g)</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Main Tester Layout Grid -->
+      <div class="switch-tester-grid">
+        
+        <!-- Left Column: Interactive 3D Viewport & Force Curve -->
+        <div class="switch-viewport-col">
+          <div class="switch-3d-stage-card">
+            <div class="stage-top-bar">
+              <span id="active-switch-label-badge" class="stage-badge">🔴 Red Linear Switch</span>
+              <span class="stage-instruction"><i class="fa-solid fa-hand-pointer"></i> اضغط على المفتاح للتجربة</span>
+            </div>
+
+            <!-- 3D Interactive Switch Simulation Container -->
+            <div id="switch-3d-viewport" class="switch-3d-viewport" onmousedown="handleSwitchPressDown()" onmouseup="handleSwitchPressUp()" onmouseleave="handleSwitchPressUp()" ontouchstart="handleSwitchPressDown()" ontouchend="handleSwitchPressUp()">
+              
+              <!-- RGB Backlight Glow Base -->
+              <div class="rgb-light-glow" id="switch-rgb-glow"></div>
+
+              <!-- 3D Switch Assembly -->
+              <div class="switch-assembly" id="switch-assembly">
+                <!-- Keycap Top -->
+                <div class="keycap-3d" id="keycap-3d">
+                  <span class="keycap-label" id="keycap-label">A</span>
+                  <div class="keycap-shine"></div>
+                </div>
+
+                <!-- Stem (+) -->
+                <div class="stem-3d" id="stem-3d">
+                  <div class="stem-cross"></div>
+                </div>
+
+                <!-- Top Housing -->
+                <div class="housing-top-3d">
+                  <div class="contact-pins"></div>
+                </div>
+
+                <!-- Coil Spring -->
+                <div class="spring-3d" id="spring-3d"></div>
+
+                <!-- Bottom Housing & PCB -->
+                <div class="housing-bottom-3d"></div>
+                <div class="pcb-base-3d"></div>
+              </div>
+
+              <!-- Actuation Travel Distance Live Bar -->
+              <div class="actuation-meter-container">
+                <div class="actuation-meter-labels">
+                  <span>0.0mm</span>
+                  <span id="actuation-point-marker">2.0mm 🎯</span>
+                  <span>4.0mm</span>
+                </div>
+                <div class="actuation-meter-track">
+                  <div id="actuation-meter-fill" class="actuation-meter-fill"></div>
+                  <div id="actuation-point-line" class="actuation-point-line"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Force Curve Chart -->
+            <div class="force-curve-card">
+              <div class="force-curve-header">
+                <span><i class="fa-solid fa-chart-line"></i> Force vs Distance Curve (منحنى الضغط)</span>
+                <span id="force-val-display" style="color: var(--neon-blue); font-weight: 700;">0g / 0.0mm</span>
+              </div>
+              <div class="force-curve-canvas-wrap">
+                <canvas id="force-curve-canvas" width="380" height="110"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Switch Specs Card -->
+          <div class="switch-specs-card">
+            <h4 id="switch-specs-title">Red Linear Characteristics</h4>
+            <div class="specs-mini-grid">
+              <div class="spec-mini-box">
+                <span class="spec-mini-label">Type (النوع)</span>
+                <strong id="spec-type-val" class="spec-mini-val">Linear (خطي)</strong>
+              </div>
+              <div class="spec-mini-box">
+                <span class="spec-mini-label">Force (القوة)</span>
+                <strong id="spec-force-val" class="spec-mini-val">45g</strong>
+              </div>
+              <div class="spec-mini-box">
+                <span class="spec-mini-label">Actuation (نقطة الاستجابة)</span>
+                <strong id="spec-actuation-val" class="spec-mini-val">2.0 mm</strong>
+              </div>
+              <div class="spec-mini-box">
+                <span class="spec-mini-label">Sound Level (مستوى الصوت)</span>
+                <strong id="spec-sound-val" class="spec-mini-val">Quiet Thock 🔉</strong>
+              </div>
+            </div>
+            <p id="switch-best-for-text" class="switch-best-for-desc">
+              💡 <strong>أفضل خيار لـ:</strong> الألعاب السريعة والأجواء الهادئة، يعطي ضغطاً سلسًا بدون طقطقة عالية.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Acoustics, Comparison & Live Typing Test Deck -->
+        <div class="switch-controls-col">
+          
+          <!-- Acoustic Mods Panel -->
+          <div class="acoustic-mods-card">
+            <h4 class="card-section-title"><i class="fa-solid fa-sliders"></i> Acoustic Mods & Audio Tuning (تعديل الصوت)</h4>
+            
+            <div class="mods-options-grid">
+              <!-- Deskmat Mod Toggle -->
+              <div class="mod-toggle-item" onclick="toggleDeskMatMod()">
+                <div class="mod-info">
+                  <span class="mod-name"><i class="fa-solid fa-rug"></i> Desk Mat Mod (بساط المكتب)</span>
+                  <span class="mod-desc">تخفيض الضوضاء وزيادة عمق الصوت (Dampened Bass Thock)</span>
+                </div>
+                <label class="switch-toggle-btn">
+                  <input type="checkbox" id="mod-deskmat-checkbox" checked onchange="toggleDeskMatMod()">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+
+              <!-- Keycap Material Picker -->
+              <div class="mod-select-item">
+                <span class="mod-name"><i class="fa-solid fa-cube"></i> Keycap Material (نوع الكيبكاب)</span>
+                <div class="keycap-mat-buttons">
+                  <button class="keycap-mat-btn active" id="keycap-mat-pbt" onclick="setKeycapMaterial('pbt')">PBT Double-Shot (Thock)</button>
+                  <button class="keycap-mat-btn" id="keycap-mat-abs" onclick="setKeycapMaterial('abs')">ABS Thin (Clack)</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Volume & Pitch Sliders -->
+            <div class="sliders-grid">
+              <div class="slider-control-box">
+                <div class="slider-header">
+                  <span><i class="fa-solid fa-volume-high"></i> Master Volume</span>
+                  <span id="volume-val-text" class="slider-val">85%</span>
+                </div>
+                <input type="range" id="switch-volume-range" min="0" max="100" value="85" oninput="updateSwitchVolume(this.value)">
+              </div>
+
+              <div class="slider-control-box">
+                <div class="slider-header">
+                  <span><i class="fa-solid fa-music"></i> Sound Pitch Tune</span>
+                  <span id="pitch-val-text" class="slider-val">Normal</span>
+                </div>
+                <input type="range" id="switch-pitch-range" min="70" max="130" value="100" oninput="updateSwitchPitch(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <!-- Dual Switch Audio Comparison Tool -->
+          <div class="switch-compare-card">
+            <h4 class="card-section-title"><i class="fa-solid fa-code-compare"></i> Quick Switch Sound Comparison (مقارنة الصوت المباشرة)</h4>
+            <div class="compare-actions-row">
+              <button onclick="playComparisonSound('red')" class="compare-btn red">
+                <i class="fa-solid fa-volume-high"></i> Listen Red (Linear)
+              </button>
+              <button onclick="playComparisonSound('blue')" class="compare-btn blue">
+                <i class="fa-solid fa-volume-high"></i> Listen Blue (Clicky)
+              </button>
+              <button onclick="playComparisonSound('brown')" class="compare-btn brown">
+                <i class="fa-solid fa-volume-high"></i> Listen Brown (Tactile)
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Sound Typing Test Deck -->
+          <div class="typing-test-card">
+            <div class="typing-test-header">
+              <h4 class="card-section-title" style="margin: 0;"><i class="fa-solid fa-keyboard"></i> Live Typing Sound Test (جرب الصوت أثناء الكتابة)</h4>
+              <div class="typing-stats">
+                <span class="stat-badge"><i class="fa-solid fa-gauge-high"></i> <strong id="typing-wpm-val">0</strong> WPM</span>
+                <span class="stat-badge"><i class="fa-solid fa-bullseye"></i> <strong id="typing-acc-val">100%</strong> Acc</span>
+                <span class="stat-badge"><i class="fa-solid fa-fingerprint"></i> <strong id="typing-keys-val">0</strong> Keys</span>
+              </div>
+            </div>
+
+            <!-- Virtual 60% Keyboard Layout Visualiser -->
+            <div class="virtual-keyboard-deck" id="virtual-keyboard-deck">
+              <!-- Keyboard keys generated dynamically in JS -->
+            </div>
+
+            <!-- Interactive Typing Textarea -->
+            <div class="typing-input-wrap">
+              <textarea id="typing-test-input" rows="2" placeholder="اكتب أي شيء هنا لسماع صوت السويتش المباشر... (Type anything here to test switch sound)" oninput="handleTypingTestInput(event)" onkeydown="handleTypingKeyDown(event)" onkeyup="handleTypingKeyUp(event)"></textarea>
+            </div>
+          </div>
+
+          <!-- CTA Shop Keyboards Button -->
+          <div class="switch-cta-box">
+            <button onclick="shopKeyboardsWithSelectedSwitch()" class="btn-primary switch-cta-btn">
+              <i class="fa-solid fa-cart-shopping"></i> <span id="switch-cta-text">تسوق الكيبوردات الميكانيكية بهاد السويتش (Shop Keyboards)</span>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ADD / EDIT PRODUCT MODAL (ADMIN) -->
+  <div id="admin-product-modal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 750px; padding: 2rem; max-height: 90vh; overflow-y: auto;">
+      <button onclick="closeAdminProductModal()" class="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+      <h3 id="admin-modal-title" style="color: #fff; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.6rem;">
+        <i class="fa-solid fa-pen-to-square" style="color: var(--neon-blue);"></i> Add / Edit Gaming Product
+      </h3>
+      <form id="admin-product-form" onsubmit="handleSaveAdminProduct(event)">
+        <input type="hidden" id="admin-prod-id">
+
+        <!-- Product Name -->
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-size: 0.85rem; color: var(--text-silver); margin-bottom: 0.3rem;">Product Name *</label>
+          <input type="text" id="admin-prod-name" required placeholder="e.g. Logitech G PRO X SUPERLIGHT 2" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.7rem; border-radius: var(--radius-sm);">
+        </div>
+
+        <!-- Category, Brand, Platform -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+          <div>
+            <label style="display: block; font-size: 0.85rem; color: var(--text-silver); margin-bottom: 0.3rem;">Category *</label>
+            <select id="admin-prod-category" required style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.7rem; border-radius: var(--radius-sm);">
+              <option value="Mice">Mice</option>
+              <option value="Keyboards">Keyboards</option>
+              <option value="Headsets">Headsets</option>
+              <option value="Microphones">Microphones</option>
+              <option value="Controllers">Controllers</option>
+              <option value="Gaming Chairs">Gaming Chairs</option>
+              <option value="Webcams">Webcams</option>
+              <option value="Mousepads">Mousepads</option>
+              <option value="Consoles">Consoles</option>
+              <option value="Laptops">Laptops</option>
+            </select>
+          </div>
+          <div>
+            <label style="display: block; font-size: 0.85rem; color: var(--text-silver); margin-bottom: 0.3rem;">Brand *</label>
+            <input type="text" id="admin-prod-brand" required placeholder="e.g. Logitech G, Razer" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.7rem; border-radius: var(--radius-sm);">
+          </div>
+          <div>
+            <label style="display: block; font-size: 0.85rem; color: var(--text-silver); margin-bottom: 0.3rem;">Platform *</label>
+            <select id="admin-prod-platform" required style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.7rem; border-radius: var(--radius-sm);">
+              <option value="PC">PC</option>
+              <option value="PlayStation">PlayStation</option>
+              <option value="Xbox">Xbox</option>
+              <option value="Nintendo">Nintendo</option>
+              <option value="Universal">Universal</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Price, Original Price, Discount % -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+          <div>
+            <label style="display: block; font-size: 0.85rem; color: var(--text-silver); margin-bottom: 0.3rem;">Price (DH) *</label>
+            <input type="number" id="admin-prod-price" required min="0" step="1" oninput="calculateAdminDiscount()" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.7rem; border-radius: var(--radius-sm);">
+          </div>
+          <div>
+            <label style="display: block; font-size: 0.85rem; color: var(--text-silver); margin-bottom: 0.3rem;">Original Price (DH)</label>
+            <input type="number" id="admin-prod-origprice" min="0" step="1" oninput="calculateAdminDiscount()" placeholder="Optional" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.7rem; border-radius: var(--radius-sm);">
+          </div>
+          <div>
+            <label style="display: block; font-size: 0.85rem; color: var(--text-silver); margin-bottom: 0.3rem;">Discount %</label>
+            <input type="text" id="admin-prod-discount" readonly placeholder="0%" style="width: 100%; background: rgba(0, 240, 255, 0.08); border: 1px solid var(--neon-blue); color: var(--neon-blue); font-weight: 700; padding: 0.7rem; border-radius: var(--radius-sm);">
+          </div>
+        </div>
+
+        <!-- Stock Status & Stock Count -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+          <div>
+            <label style="display: block; font-size: 0.85rem; color: var(--text-silver); margin-bottom: 0.3rem;">Stock Status *</label>
+            <select id="admin-prod-stock-status" required onchange="handleStockStatusChange()" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.7rem; border-radius: var(--radius-sm);">
+              <option value="in_stock">🟢 In Stock</option>
+              <option value="low_stock">🟡 Low Stock</option>
+              <option value="out_of_stock">🔴 Out of Stock</option>
+            </select>
+          </div>
+          <div>
+            <label style="display: block; font-size: 0.85rem; color: var(--text-silver); margin-bottom: 0.3rem;">Quantity Available (Stock Count)</label>
+            <input type="number" id="admin-prod-stock-count" min="0" value="10" placeholder="e.g. 15" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.7rem; border-radius: var(--radius-sm);">
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-size: 0.85rem; color: var(--text-silver); margin-bottom: 0.3rem;">Description</label>
+          <textarea id="admin-prod-desc" rows="3" placeholder="Full product summary and highlights..." style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.7rem; border-radius: var(--radius-sm);"></textarea>
+        </div>
+
+        <!-- Tags / Badges -->
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-size: 0.85rem; color: var(--text-silver); margin-bottom: 0.3rem;">Tags / Badges (comma separated)</label>
+          <input type="text" id="admin-prod-tags" placeholder="e.g. Wireless, RGB, Esports, BestSeller, New, Offer" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.7rem; border-radius: var(--radius-sm);">
+        </div>
+
+        <!-- Specifications -->
+        <div style="margin-bottom: 1.2rem;">
+          <label style="display: block; font-size: 0.85rem; color: var(--text-silver); margin-bottom: 0.3rem;">Specifications (Key: Value, one per line)</label>
+          <textarea id="admin-prod-specs" rows="3" placeholder="Sensor: HERO 2&#10;DPI: 32,000 DPI&#10;Weight: 60g&#10;Connectivity: Wireless" style="width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.7rem; border-radius: var(--radius-sm); font-family: monospace; font-size: 0.85rem;"></textarea>
+        </div>
+
+        <!-- Interactive Image Management (Drag & Drop, Set Main, Delete, Reorder) -->
+        <div style="margin-bottom: 1.5rem; background: rgba(255,255,255,0.03); padding: 1.2rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+          <label style="display: block; font-size: 0.9rem; color: #fff; font-weight: 700; margin-bottom: 0.8rem;">
+            <i class="fa-solid fa-images" style="color: var(--neon-blue);"></i> Product Images & Gallery (Drag & Drop)
+          </label>
+
+          <!-- Dropzone -->
+          <div id="image-dropzone" style="border: 2px dashed var(--neon-blue); border-radius: var(--radius-md); padding: 1.5rem; text-align: center; cursor: pointer; background: rgba(0, 240, 255, 0.03); transition: all 0.2s;" onclick="document.getElementById('image-file-input').click()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleImageDrop(event)">
+            <i class="fa-solid fa-cloud-arrow-up" style="font-size: 2rem; color: var(--neon-blue); margin-bottom: 0.5rem;"></i>
+            <div style="font-size: 0.9rem; color: #fff; font-weight: 600;">Drag & drop image files here, or click to upload</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.3rem;">Supports JPG, PNG, WEBP (Multiple images allowed)</div>
+            <input type="file" id="image-file-input" multiple accept="image/*" style="display: none;" onchange="handleFileSelect(event)">
+          </div>
+
+          <!-- Add Image via URL / Local Path -->
+          <div style="display: flex; gap: 0.5rem; margin-top: 0.8rem;">
+            <input type="text" id="admin-prod-image-url-input" placeholder="Or enter Image URL / Local path (e.g. PIC PRODUITS/...)" style="flex: 1; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #fff; padding: 0.55rem; border-radius: var(--radius-sm); font-size: 0.85rem;">
+            <button type="button" onclick="addImageFromUrlInput()" class="btn-secondary" style="padding: 0.55rem 1rem; font-size: 0.85rem;">Add Image</button>
+          </div>
+
+          <!-- Image Thumbnails List -->
+          <div style="margin-top: 1rem;">
+            <label style="display: block; font-size: 0.8rem; color: var(--text-silver); margin-bottom: 0.4rem;">Uploaded / Added Images (Click ⭐ to set as Main Image):</label>
+            <div id="admin-images-preview-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 0.8rem;"></div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <button type="submit" class="btn-primary" style="flex: 2; min-width: 180px;">
+            <i class="fa-solid fa-floppy-disk"></i> 💾 Save Changes
+          </button>
+          <button type="button" onclick="previewCurrentFormProduct()" class="btn-secondary" style="flex: 1; min-width: 130px;">
+            <i class="fa-solid fa-eye"></i> 👁 Preview
+          </button>
+          <button type="button" onclick="closeAdminProductModal()" class="btn-secondary" style="flex: 1; min-width: 100px; background: rgba(255,255,255,0.08);">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- WELCOME TO GAMING HUB.MA ONBOARDING MODAL FOR NEW MEMBERS -->
+  <div id="welcome-modal" class="modal-overlay">
+    <div class="welcome-modal-container glass-card">
+      <!-- Fixed Header Logo -->
+      <div class="welcome-header-logo">
+        <div class="welcome-logo-inner">
+          <img src="assets/logo.jpg" alt="GAMING HUB MA Logo" class="welcome-logo-img">
+          <div class="welcome-logo-text">
+            GAMING <span class="accent">HUB MA</span>
+          </div>
+        </div>
+        <button type="button" class="welcome-close-btn" onclick="closeWelcomeModal()" title="Close Welcome Modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Welcome Content Header -->
+      <div class="welcome-banner">
+        <div class="welcome-badge">
+          <i class="fa-solid fa-gamepad"></i> NEW MEMBER WELCOME
+        </div>
+        <h2 class="welcome-heading">WELCOME TO <span class="text-gradient-blue">GAMING HUB.MA</span></h2>
+        <p class="welcome-subtext">
+          مرحباً بك في المتجر الأول للألعاب بالمغرب! أدخل معلوماتك أسفله لحفظها والاستفادة من تجربة تسوق سريعة وعروض حصرية.
+        </p>
+      </div>
+
+      <!-- Registration Form -->
+      <form id="welcome-member-form" onsubmit="handleSaveWelcomeMember(event)" class="welcome-form">
+        <div class="welcome-field-group">
+          <label for="welcome-fullname" class="welcome-label">
+            <i class="fa-solid fa-user welcome-field-icon"></i> FULL NAME (الاسم الكامل)
+          </label>
+          <input type="text" id="welcome-fullname" required placeholder="e.g. Youssef El Amrani" class="welcome-input">
+        </div>
+
+        <div class="welcome-field-group">
+          <label for="welcome-phone" class="welcome-label">
+            <i class="fa-solid fa-phone welcome-field-icon"></i> PHONE NUMBER (رقم الهاتف)
+          </label>
+          <input type="tel" id="welcome-phone" required placeholder="e.g. 0612345678" class="welcome-input">
+        </div>
+
+        <div class="welcome-field-group">
+          <label for="welcome-email" class="welcome-label">
+            <i class="fa-solid fa-envelope welcome-field-icon"></i> E-MAIL (البريد الإلكتروني)
+          </label>
+          <input type="email" id="welcome-email" required placeholder="e.g. youssef@gmail.com" class="welcome-input">
+        </div>
+
+        <!-- SAVE Button with Icon -->
+        <button type="submit" class="btn-primary welcome-save-btn">
+          <i class="fa-solid fa-floppy-disk"></i> SAVE (حفظ المعلومات)
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- RECEIPT MODAL -->
+  <div id="receipt-modal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 550px; padding: 2.5rem; text-align: center;">
+      <button onclick="closeReceiptModal()" class="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+      <div style="width: 70px; height: 70px; border-radius: 50%; background: rgba(0, 240, 255, 0.15); color: var(--neon-blue); display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 0 auto 1.5rem auto; box-shadow: var(--shadow-glow-blue);">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h2 style="color: #fff; margin-bottom: 0.5rem;">Order Confirmed!</h2>
+      <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Thank you for shopping with GAMING HUB MA.</p>
+      
+      <div class="glass-card" style="padding: 1.2rem; text-align: left; margin-bottom: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+          <span style="color: var(--text-muted);">Order ID:</span>
+          <strong id="receipt-order-id" style="color: var(--neon-blue);">GHM-2026-0000</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+          <span style="color: var(--text-muted);">Customer:</span>
+          <span id="receipt-customer-name" style="color: #fff;">Youssef</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+          <span style="color: var(--text-muted);">Total Amount:</span>
+          <strong id="receipt-total" style="color: #fff;">0 DH</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+          <span style="color: var(--text-muted);">Payment:</span>
+          <span style="color: var(--neon-orange); font-weight: 700;">Cash on Delivery</span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <button onclick="showView('track'); closeReceiptModal();" class="btn-primary" style="flex: 1; min-width: 140px;">
+          TRACK ORDER
+        </button>
+        <button onclick="printOrderInvoice()" class="btn-secondary" style="flex: 1; min-width: 160px; border-color: var(--neon-blue); color: var(--neon-blue);" title="Print or Save PDF Invoice">
+          <i class="fa-solid fa-file-pdf"></i> PRINT PDF RECEIPT
+        </button>
+        <button onclick="closeReceiptModal(); showView('home');" class="btn-secondary" style="flex: 1; min-width: 140px;">
+          BACK TO HOME
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHATSAPP NUMBER SELECTOR MODAL -->
+  <div id="whatsapp-selector-modal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 460px; padding: 2.2rem; text-align: center; border: 1px solid #25D366; box-shadow: 0 10px 35px rgba(37, 211, 102, 0.35);">
+      <button onclick="closeWhatsAppSelectorModal()" class="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div style="width: 64px; height: 64px; border-radius: 50%; background: rgba(37, 211, 102, 0.15); color: #25D366; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem auto; font-size: 2.2rem; box-shadow: 0 0 18px rgba(37, 211, 102, 0.4);">
+        <i class="fa-brands fa-whatsapp"></i>
+      </div>
+      
+      <h3 style="color: #fff; font-size: 1.35rem; margin-bottom: 0.4rem;">Select WhatsApp Line</h3>
+      <p style="color: var(--text-silver); font-size: 0.92rem; margin-bottom: 1.8rem;">اختر رقم الواتساب لإرسال طلبك فوراً:</p>
+
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <!-- Option 1: +34 Number (Primary / Spain) -->
+        <button onclick="confirmWhatsAppOrder('34643744122')" class="btn-whatsapp-select" style="display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 1.3rem; background: rgba(37, 211, 102, 0.15); border: 1.5px solid #25D366; border-radius: 14px; color: #fff; cursor: pointer; transition: all 0.3s ease; text-align: left;">
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <i class="fa-brands fa-whatsapp" style="font-size: 2.2rem; color: #25D366;"></i>
+            <div>
+              <div style="font-weight: 800; font-size: 1.05rem; color: #fff;">WhatsApp 1 (+34)</div>
+              <div style="font-size: 0.88rem; color: #25D366; font-weight: 600;">+34 643 74 41 22</div>
+            </div>
+          </div>
+          <span style="background: #25D366; color: #000; font-weight: 800; font-size: 0.75rem; padding: 0.3rem 0.7rem; border-radius: 20px;">PRIMARY</span>
+        </button>
+
+        <!-- Option 2: +212 Number (Morocco) -->
+        <button onclick="confirmWhatsAppOrder('212693889253')" class="btn-whatsapp-select" style="display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 1.3rem; background: rgba(255, 255, 255, 0.05); border: 1.5px solid rgba(255, 255, 255, 0.15); border-radius: 14px; color: #fff; cursor: pointer; transition: all 0.3s ease; text-align: left;">
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <i class="fa-brands fa-whatsapp" style="font-size: 2.2rem; color: #25D366;"></i>
+            <div>
+              <div style="font-weight: 800; font-size: 1.05rem; color: #fff;">WhatsApp 2 (+212)</div>
+              <div style="font-size: 0.88rem; color: var(--text-silver); font-weight: 600;">+212 693 88 92 53</div>
+            </div>
+          </div>
+          <span style="background: rgba(255,255,255,0.12); color: var(--text-silver); font-weight: 700; font-size: 0.75rem; padding: 0.3rem 0.7rem; border-radius: 20px;">MOROCCO</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOPPING CART SLIDE-OVER DRAWER -->
+  <div id="cart-drawer-overlay" class="cart-drawer-overlay" onclick="toggleCartDrawer()"></div>
+  <div id="cart-drawer" class="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3 data-i18n="cart_title">Your Shopping Cart</h3>
+      <button onclick="toggleCartDrawer()" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="drawer-cart-items-list" class="cart-items-list"></div>
+    <div class="cart-drawer-footer">
+      <div class="cart-summary-row">
+        <span data-i18n="cart_subtotal">Subtotal:</span>
+        <span id="drawer-subtotal-val" style="font-weight: 700; color: #fff;">0 DH</span>
+      </div>
+      <div class="cart-total-row">
+        <span data-i18n="cart_total">Total:</span>
+        <span id="drawer-total-val">0 DH</span>
+      </div>
+      <button onclick="toggleCartDrawer(); showView('cart-checkout');" class="btn-orange" style="width: 100%; margin-bottom: 0.8rem;" data-i18n="cart_checkout_btn">
+        PROCEED TO CHECKOUT
+      </button>
+      <button onclick="sendOrderViaWhatsApp()" class="btn-whatsapp" style="width: 100%;" data-i18n="cart_whatsapp_btn">
+        <i class="fa-brands fa-whatsapp"></i> ORDER VIA WHATSAPP
+      </button>
+    </div>
+  </div>
+
+  <!-- MOBILE MENU SLIDE-OVER DRAWER -->
+  <div id="mobile-menu-overlay" class="cart-drawer-overlay" onclick="toggleMobileMenu()"></div>
+  <div id="mobile-menu-drawer" class="cart-drawer">
+    <div class="cart-drawer-header">
+      <div class="brand-logo" style="font-size: 1.1rem;">
+        <img src="assets/logo.jpg" alt="Logo" style="width: 32px; height: 32px;"> GAMING <span class="accent">HUB MA</span>
+      </div>
+      <button onclick="toggleMobileMenu()" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div style="padding: 1.5rem;">
+      <ul class="footer-links" style="font-size: 1.05rem; gap: 1.2rem;">
+        <li><a href="login.html"><i class="fa-solid fa-right-to-bracket" style="width: 25px; color: var(--neon-blue);"></i> <span>تسجيل الدخول / حسابي</span></a></li>
+        <li><a href="#" onclick="showView('home'); toggleMobileMenu(); return false;"><i class="fa-solid fa-house" style="width: 25px; color: var(--neon-blue);"></i> <span data-i18n="nav_home">Home</span></a></li>
+        <li><a href="#" onclick="showView('shop'); toggleMobileMenu(); return false;"><i class="fa-solid fa-store" style="width: 25px; color: var(--neon-purple);"></i> <span data-i18n="nav_shop">Shop</span></a></li>
+        <li><a href="#" onclick="openSwitchSoundModal(); toggleMobileMenu(); return false;"><i class="fa-solid fa-headphones" style="width: 25px; color: var(--neon-purple);"></i> <span>3D Switch Tester (مُحاكي السويتشات)</span></a></li>
+        <li><a href="#" onclick="showView('shop'); filterByCategory('Mice'); toggleMobileMenu(); return false;"><i class="fa-solid fa-layer-group" style="width: 25px; color: var(--neon-blue);"></i> <span data-i18n="nav_categories">Categories</span></a></li>
+        <li><a href="#" onclick="showView('shop'); sortProducts('bestsellers'); toggleMobileMenu(); return false;"><i class="fa-solid fa-fire" style="width: 25px; color: var(--neon-orange);"></i> <span data-i18n="nav_bestsellers">Best Sellers</span></a></li>
+        <li><a href="#" onclick="showView('shop'); filterOffers(); toggleMobileMenu(); return false;"><i class="fa-solid fa-percent" style="width: 25px; color: var(--neon-orange);"></i> <span data-i18n="nav_offers">Offers</span></a></li>
+        <li><a href="#" onclick="showView('track'); toggleMobileMenu(); return false;"><i class="fa-solid fa-truck-fast" style="width: 25px; color: var(--neon-blue);"></i> <span data-i18n="nav_track">Track Order</span></a></li>
+        <li><a href="#" onclick="showView('about'); toggleMobileMenu(); return false;"><i class="fa-solid fa-info-circle" style="width: 25px; color: var(--neon-purple);"></i> <span data-i18n="nav_about">About Us</span></a></li>
+        <li><a href="#" onclick="showView('contact'); toggleMobileMenu(); return false;"><i class="fa-solid fa-headset" style="width: 25px; color: var(--neon-orange);"></i> <span data-i18n="nav_contact">Contact</span></a></li>
+        <li id="admin-mobile-btn"><a href="#" onclick="showView('admin'); toggleMobileMenu(); return false;"><i class="fa-solid fa-sliders" style="width: 25px; color: var(--neon-blue);"></i> <span data-i18n="nav_admin">Admin Panel</span></a></li>
+      </ul>
+
+      <div style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.6rem;">Language / اللغة:</div>
+        <div class="lang-switcher" style="display: flex; gap: 0.5rem;">
+          <button class="lang-btn" onclick="setLanguage('EN'); toggleMobileMenu();">EN</button>
+          <button class="lang-btn" onclick="setLanguage('FR'); toggleMobileMenu();">FR</button>
+          <button class="lang-btn" onclick="setLanguage('AR'); toggleMobileMenu();">العربية</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/212693889253?text=Hello%20GAMING%20HUB%20MA,%20I%20have%20a%20question%20about%20your%20gaming%20products." target="_blank" class="floating-whatsapp" title="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- TOAST NOTIFICATIONS CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- SITE FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-logo" style="margin-bottom: 1rem;">
+            <img src="assets/logo.jpg" alt="GAMING HUB MA">
+            <div>GAMING <span class="accent">HUB MA</span></div>
+          </div>
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem;">
+            Morocco's premier destination for high-end gaming accessories, mechanical keyboards, mice, headsets & esports gear. Fast 24-48h Cash on Delivery nationwide.
+          </p>
+          <div style="display: flex; gap: 1rem;">
+            <a href="https://www.instagram.com/gaming_hub.ma" target="_blank" class="icon-btn"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://wa.me/212693889253" target="_blank" class="icon-btn"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="#" class="icon-btn"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" class="icon-btn"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#" onclick="showView('home'); return false;">Home</a></li>
+            <li><a href="#" onclick="showView('shop'); return false;">Shop Catalog</a></li>
+            <li><a href="#" onclick="showView('track'); return false;">Order Tracking</a></li>
+            <li><a href="#" onclick="showView('about'); return false;">About Us</a></li>
+            <li><a href="#" onclick="showView('contact'); return false;">Contact & Support</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Top Categories</h4>
+          <ul class="footer-links">
+            <li><a href="#" onclick="showView('shop'); filterByCategory('Mice'); return false;">Gaming Mice</a></li>
+            <li><a href="#" onclick="showView('shop'); filterByCategory('Keyboards'); return false;">Mechanical Keyboards</a></li>
+            <li><a href="#" onclick="showView('shop'); filterByCategory('Headsets'); return false;">Gaming Headsets</a></li>
+            <li><a href="#" onclick="showView('shop'); filterByCategory('Microphones'); return false;">Streaming Microphones</a></li>
+            <li><a href="#" onclick="showView('shop'); filterByCategory('Gaming Chairs'); return false;">Gaming Chairs</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Customer Service</h4>
+          <ul class="footer-links">
+            <li><span style="color: var(--neon-blue); font-weight: 700;">WhatsApp Order:</span> +34 643 74 41 22 / +212 6 93 88 92 53</li>
+            <li><span style="color: var(--text-silver);">Delivery:</span> 24h - 48h (Morocco)</li>
+            <li><span style="color: var(--text-silver);">Payment:</span> Cash on Delivery</li>
+            <li><span style="color: var(--text-silver);">Location:</span> Casablanca, Morocco</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 GAMING HUB MA. All Rights Reserved. Designed for Moroccan Gamers.</div>
+        <div style="display: flex; gap: 1rem; font-size: 1.2rem; color: var(--text-muted);">
+          <i class="fa-solid fa-money-bill-wave" title="Cash on Delivery"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- USER ANNOUNCEMENT & STOCK NOTIFICATION MODAL (IMAGE 3 MATCH) -->
+  <div id="user-announcement-modal" class="modal-overlay">
+    <div class="announcement-modal-card glass-card">
+      <button onclick="closeAnnouncementModal()" class="modal-close-btn" title="Close"><i class="fa-solid fa-xmark"></i></button>
+
+      <!-- Badge Tag Pill -->
+      <div class="announcement-badge-wrap">
+        <span id="announcement-badge-text" class="announcement-badge-pill">NEW RELEASE</span>
+      </div>
+
+      <!-- Award Badges Row -->
+      <div class="announcement-awards-container">
+        <div class="award-badge-box">
+          <i class="fa-solid fa-star" style="color: #ffaa00; font-size: 0.75rem;"></i>
+          <span>EDITOR'S CHOICE</span>
+        </div>
+        <div class="award-badge-box gold">
+          <i class="fa-solid fa-trophy" style="color: #ffd700; font-size: 0.75rem;"></i>
+          <span>#1 BRAND</span>
+        </div>
+      </div>
+
+      <!-- Product Image Showcase -->
+      <div class="announcement-image-box">
+        <img id="announcement-image-img" src="PIC PRODUITS/pro-x-superlight-2-dex-mouse-profile-left-angle-black-gallery-4-2-award.png" alt="Featured Product Notification">
+      </div>
+
+      <!-- Title & Price -->
+      <div class="announcement-info-box">
+        <h3 id="announcement-title-text" class="announcement-title">Logitech PRO X SUPERLIGHT 2 DEX</h3>
+        <div id="announcement-price-text" class="announcement-price">1,899 DH</div>
+        <p id="announcement-message-text" class="announcement-message" style="display: none;"></p>
+      </div>
+
+      <!-- Actions Row: Accept / View Product & Refuse -->
+      <div class="announcement-actions-box">
+        <button id="announcement-accept-btn" onclick="handleAnnouncementAccept()" class="btn-primary announcement-btn-primary">
+          <i class="fa-solid fa-circle-check"></i> VIEW PRODUCT
+        </button>
+        <button id="announcement-refuse-btn" onclick="handleAnnouncementRefuse()" class="btn-secondary announcement-btn-secondary">
+          <i class="fa-solid fa-xmark"></i> REFUSE (رفض / إلغاء)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTO OFFICIAL RECEIPT & PDF INVOICE GENERATOR MODAL -->
+  <div id="official-invoice-modal" class="modal-overlay">
+    <div class="invoice-modal-container glass-card">
+      <button onclick="closeOfficialInvoiceModal()" class="modal-close-btn no-print"><i class="fa-solid fa-xmark"></i></button>
+
+      <!-- Action Bar (No Print) -->
+      <div class="invoice-action-bar no-print">
+        <div class="invoice-action-title">
+          <i class="fa-solid fa-file-invoice" style="color: var(--neon-blue);"></i> <span>Official Invoice Generator (الفاتورة الرسمية)</span>
+        </div>
+        <div class="invoice-action-btns">
+          <button onclick="triggerInvoicePrint()" class="btn-primary" style="background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple)); font-weight: 800;">
+            <i class="fa-solid fa-print"></i> PRINT / SAVE AS PDF
+          </button>
+          <button onclick="closeOfficialInvoiceModal()" class="btn-secondary">
+            Close
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable Invoice Sheet Area -->
+      <div id="printable-invoice-sheet" class="printable-invoice-sheet">
+        
+        <!-- Header Row -->
+        <div class="inv-header">
+          <div class="inv-brand-box">
+            <div class="brand-logo" style="margin-bottom: 0.4rem; font-size: 1.4rem;">
+              <img src="assets/logo.jpg" alt="GAMING HUB MA" style="width: 42px; height: 42px; border-radius: 8px;">
+              <div>GAMING <span class="accent">HUB MA</span></div>
+            </div>
+            <p class="inv-company-info">
+              Morocco's #1 Premium Esports Store & Custom PC Builder<br>
+              Maârif, Boulevard Al Massira Al Khadra, Casablanca, Morocco<br>
+              <strong>Tel:</strong> +212 6 93 88 92 53 / +34 643 74 41 22 | <strong>ICE:</strong> 003291842000089
+            </p>
+          </div>
+
+          <div class="inv-meta-box">
+            <div class="inv-title">OFFICIAL INVOICE</div>
+            <div class="inv-meta-row"><span>Invoice ID:</span> <strong id="inv-order-id" style="color: var(--neon-blue);">GHM-2026-8921</strong></div>
+            <div class="inv-meta-row"><span>Date:</span> <strong id="inv-order-date">2026-07-28</strong></div>
+            <div class="inv-meta-row"><span>Payment:</span> <strong style="color: #22c55e;">Cash on Delivery</strong></div>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="inv-divider"></div>
+
+        <!-- Customer & Warranty Badges Row -->
+        <div class="inv-customer-warranty-grid">
+          
+          <div class="inv-cust-card">
+            <h4 style="color: #fff; font-size: 0.95rem; margin-bottom: 0.6rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.3rem;">Billed To (بيانات الزبون):</h4>
+            <div class="inv-cust-name" id="inv-cust-name" style="font-weight: 800; font-size: 1.1rem; color: #fff; margin-bottom: 0.3rem;">Youssef El Amrani</div>
+            <div class="inv-cust-line" id="inv-cust-phone" style="font-size: 0.88rem; color: var(--text-silver);">📱 Phone: 0661234567</div>
+            <div class="inv-cust-line" id="inv-cust-city" style="font-size: 0.88rem; color: var(--text-silver);">📍 City: Casablanca</div>
+            <div class="inv-cust-line" id="inv-cust-address" style="font-size: 0.88rem; color: var(--text-silver);">🏠 Address: Rue Ain Harrouda, Maarif</div>
+          </div>
+
+          <div class="inv-warranty-card">
+            <div class="inv-warranty-badge">
+              <i class="fa-solid fa-shield-halved"></i> 12-MONTH LOCAL WARRANTY
+            </div>
+            <p class="inv-warranty-text">
+              هذه الفاتورة بمثابة <strong>شهادة ضمان محلي رسمية لمدة 12 شهراً</strong> شاملة لجميع القطع من متجر GAMING HUB MA.
+            </p>
+
+            <!-- Dynamic QR Code -->
+            <div class="inv-qr-wrap">
+              <img id="inv-qr-code-img" src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://gaminghub.ma/track?id=GHM-2026-8921" alt="Order Verification QR Code">
+              <span class="qr-label">Scan to Track Order</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Items Table -->
+        <div class="inv-table-wrap">
+          <table class="inv-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Item Description (المنتج / التجميعة)</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th>Line Total</th>
+              </tr>
+            </thead>
+            <tbody id="inv-table-tbody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Totals & Stamp Row -->
+        <div class="inv-footer-row">
+          
+          <!-- Official Rubber Stamp Graphic -->
+          <div class="inv-stamp-box">
+            <div class="official-stamp-graphic">
+              <div class="stamp-circle">
+                <span class="stamp-top">GAMING HUB MA</span>
+                <span class="stamp-center">★ APPROVED ★<br>OFFICIAL INVOICE</span>
+                <span class="stamp-bottom">CASABLANCA MOROCCO</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Financial Totals -->
+          <div class="inv-totals-box">
+            <div class="inv-total-line"><span>Subtotal:</span> <span id="inv-subtotal-val">0 DH</span></div>
+            <div class="inv-total-line"><span>Shipping Fee (المصاريف):</span> <span id="inv-shipping-val" style="color: var(--neon-blue); font-weight: 700;">FREE</span></div>
+            <div class="inv-total-line discount" id="inv-discount-row" style="display: none; color: #22c55e;"><span>Discount:</span> <span id="inv-discount-val">-0 DH</span></div>
+            <div class="inv-grand-total"><span>Grand Total:</span> <span id="inv-grand-total-val">0 DH</span></div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Terms -->
+        <div class="inv-terms-note">
+          <i class="fa-solid fa-circle-info"></i> شكراً لثقتكم بمتجر GAMING HUB MA. يحق للزبون معاينة وفحص المنتجات قبل الدفع. لأي استفسار يرجى التواصل عبر الواتساب الرسمي +212 6 93 88 92 53 / +34 643 74 41 22.
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DATA & APP SCRIPTS -->
+  <script src="js/data.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
